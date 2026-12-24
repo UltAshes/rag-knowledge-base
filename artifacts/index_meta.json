@@ -1,0 +1,11 @@
+{
+ "embedding_model": "BAAI/bge-small-zh-v1.5",
+ "dim": 512,
+ "n_chunks": 535,
+ "normalized": true,
+ "metric": "cosine",
+ "embed_text": "title + '\\n' + chunk.text",
+ "query_embedding": "fastembed TextEmbedding.query_embed",
+ "built_at": "2026-12-24 13:11:57",
+ "embed_seconds": 13.62
+}

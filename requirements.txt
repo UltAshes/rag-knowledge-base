@@ -1,0 +1,9 @@
+numpy==2.5.5
+fastembed==0.10.0
+onnxruntime==1.32.0
+huggingface_hub==2.8.0
+zhconv==1.4.3
+
+# llama-cpp-python 需要按平台单独安装，见 README.md：
+#   CPU:  llama-cpp-python==0.3.38  (+ index https://abetlen.github.io/llama-cpp-python/whl/cpu)
+#   CUDA: llama-cpp-python==0.3.26  (+ index https://abetlen.github.io/llama-cpp-python/whl/cu125)

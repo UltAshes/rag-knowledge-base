@@ -1,0 +1,12 @@
+.venv/
+.wheels/
+cuda125/
+models/*
+!models/README.md
+__pycache__/
+*.pyc
+*.part
+.env
+.DS_Store
+.idea/
+.vscode/

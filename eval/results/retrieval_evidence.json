@@ -1,0 +1,35 @@
+{
+ "bm25": {
+  "n": 42,
+  "evidence_in_context@5": 90.5,
+  "miss": [
+   "E03",
+   "E24",
+   "E37",
+   "E41"
+  ]
+ },
+ "dense": {
+  "n": 42,
+  "evidence_in_context@5": 95.2,
+  "miss": [
+   "E03",
+   "E25"
+  ]
+ },
+ "hybrid": {
+  "n": 42,
+  "evidence_in_context@5": 90.5,
+  "miss": [
+   "E03",
+   "E37",
+   "E39",
+   "E41"
+  ]
+ },
+ "hybrid_rerank": {
+  "n": 42,
+  "evidence_in_context@5": 100.0,
+  "miss": []
+ }
+}

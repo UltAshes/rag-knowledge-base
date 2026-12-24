@@ -1,0 +1,5881 @@
+{
+ "k": 5,
+ "n_answerable": 42,
+ "metric_definition": "文档级：Top-k chunk 的 doc_id 是否命中 evidence_doc_ids；MRR@5；doc_recall@5=期望文档在 Top-5 中的比例",
+ "results": {
+  "bm25": {
+   "mode": "bm25",
+   "label": "BM25",
+   "n": 42,
+   "k": 5,
+   "hit@1": 97.6,
+   "hit@3": 97.6,
+   "hit@5": 97.6,
+   "mrr@5": 0.976,
+   "doc_recall@5": 96.0,
+   "avg_latency_s": 0.0,
+   "p95_latency_s": 0.0,
+   "total_seconds": 0.0
+  },
+  "dense": {
+   "mode": "dense",
+   "label": "Dense (bge-small-zh)",
+   "n": 42,
+   "k": 5,
+   "hit@1": 95.2,
+   "hit@3": 95.2,
+   "hit@5": 97.6,
+   "mrr@5": 0.958,
+   "doc_recall@5": 96.0,
+   "avg_latency_s": 0.02,
+   "p95_latency_s": 0.004,
+   "total_seconds": 0.9
+  },
+  "hybrid": {
+   "mode": "hybrid",
+   "label": "BM25+Dense RRF",
+   "n": 42,
+   "k": 5,
+   "hit@1": 97.6,
+   "hit@3": 97.6,
+   "hit@5": 97.6,
+   "mrr@5": 0.976,
+   "doc_recall@5": 96.8,
+   "avg_latency_s": 0.002,
+   "p95_latency_s": 0.003,
+   "total_seconds": 0.1
+  },
+  "hybrid_rerank": {
+   "mode": "hybrid_rerank",
+   "label": "Hybrid RRF + bge-reranker",
+   "n": 42,
+   "k": 5,
+   "hit@1": 100.0,
+   "hit@3": 100.0,
+   "hit@5": 100.0,
+   "mrr@5": 1.0,
+   "doc_recall@5": 100.0,
+   "avg_latency_s": 1.637,
+   "p95_latency_s": 1.849,
+   "total_seconds": 68.8
+  }
+ },
+ "per_question": {
+  "bm25": {
+   "summary": {
+    "mode": "bm25",
+    "label": "BM25",
+    "n": 42,
+    "k": 5,
+    "hit@1": 97.6,
+    "hit@3": 97.6,
+    "hit@5": 97.6,
+    "mrr@5": 0.976,
+    "doc_recall@5": 96.0,
+    "avg_latency_s": 0.0,
+    "p95_latency_s": 0.0,
+    "total_seconds": 0.0
+   },
+   "per_question": [
+    {
+     "id": "E01",
+     "question": "《论语·学而第一》中，“学而时习之”的下一句是什么？",
+     "expected_docs": [
+      "G01"
+     ],
+     "returned_docs": [
+      "G01",
+      "G01",
+      "W14",
+      "W01",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "G01-c002",
+      "G01-c001",
+      "W14-c016",
+      "W01-c003",
+      "W01-c008"
+     ],
+     "top_scores": [
+      41.2962,
+      38.1996,
+      17.0059,
+      14.3299,
+      12.0167
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E02",
+     "question": "《老子》（汇校版）第一章开头“道，可道也，非恒道也”之后，紧接着的一句是什么？",
+     "expected_docs": [
+      "G02"
+     ],
+     "returned_docs": [
+      "G02",
+      "G02",
+      "G02",
+      "G02",
+      "G02"
+     ],
+     "returned_chunk_ids": [
+      "G02-c001",
+      "G02-c005",
+      "G02-c011",
+      "G02-c016",
+      "G02-c004"
+     ],
+     "top_scores": [
+      38.5711,
+      25.9562,
+      22.817,
+      21.4139,
+      20.4047
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E03",
+     "question": "《大学》开篇提出的“三纲领”是什么？",
+     "expected_docs": [
+      "G03"
+     ],
+     "returned_docs": [
+      "W04",
+      "W28",
+      "W02",
+      "W14",
+      "W26"
+     ],
+     "returned_chunk_ids": [
+      "W04-c015",
+      "W28-c028",
+      "W02-c026",
+      "W14-c006",
+      "W26-c013"
+     ],
+     "top_scores": [
+      8.2605,
+      8.0953,
+      7.8506,
+      7.4229,
+      6.7361
+     ],
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "mrr@5": 0.0,
+     "doc_recall@5": 0.0,
+     "first_rank": null
+    },
+    {
+     "id": "E04",
+     "question": "《中庸》说：“中也者，______也；和也者，______也。”请填空。",
+     "expected_docs": [
+      "G04"
+     ],
+     "returned_docs": [
+      "G04",
+      "G04",
+      "W05",
+      "G01",
+      "W28"
+     ],
+     "returned_chunk_ids": [
+      "G04-c001",
+      "G04-c005",
+      "W05-c014",
+      "G01-c001",
+      "W28-c011"
+     ],
+     "top_scores": [
+      34.3228,
+      15.7367,
+      13.4371,
+      9.9213,
+      9.8055
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E05",
+     "question": "《逍遥游》开头“北冥有鱼，其名为鲲”之后，写鲲化成了什么？",
+     "expected_docs": [
+      "G05"
+     ],
+     "returned_docs": [
+      "G05",
+      "G05",
+      "G05",
+      "G05",
+      "G05"
+     ],
+     "returned_chunk_ids": [
+      "G05-c001",
+      "G05-c002",
+      "G05-c003",
+      "G05-c004",
+      "G05-c005"
+     ],
+     "top_scores": [
+      30.8714,
+      22.2321,
+      18.4456,
+      16.8569,
+      15.8961
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E06",
+     "question": "《孙子兵法·始计第一》中“经之以五事”的“五事”指哪五项？",
+     "expected_docs": [
+      "G06"
+     ],
+     "returned_docs": [
+      "G06",
+      "W06",
+      "G06",
+      "W06",
+      "W06"
+     ],
+     "returned_chunk_ids": [
+      "G06-c001",
+      "W06-c002",
+      "G06-c012",
+      "W06-c003",
+      "W06-c013"
+     ],
+     "top_scores": [
+      38.6755,
+      21.3444,
+      21.0986,
+      20.2474,
+      20.166
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E07",
+     "question": "《诗经·关雎》开头两句是什么？",
+     "expected_docs": [
+      "G07"
+     ],
+     "returned_docs": [
+      "G07",
+      "W14",
+      "W04",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "G07-c001",
+      "W14-c016",
+      "W04-c015",
+      "W14-c001",
+      "W14-c006"
+     ],
+     "top_scores": [
+      19.5626,
+      15.7599,
+      8.2605,
+      7.1286,
+      7.0121
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E08",
+     "question": "《离骚》开头“帝高阳之苗裔兮”的下一句是什么？",
+     "expected_docs": [
+      "G08"
+     ],
+     "returned_docs": [
+      "G08",
+      "W14",
+      "W18",
+      "W04",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "G08-c001",
+      "W14-c016",
+      "W18-c062",
+      "W04-c015",
+      "G08-c008"
+     ],
+     "top_scores": [
+      27.8862,
+      14.148,
+      9.4439,
+      8.2605,
+      8.2209
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E09",
+     "question": "《岳阳楼记》中表达先忧后乐思想的名句是什么？",
+     "expected_docs": [
+      "G09"
+     ],
+     "returned_docs": [
+      "G09",
+      "W14",
+      "W05",
+      "W02",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "G09-c001",
+      "W14-c016",
+      "W05-c003",
+      "W02-c008",
+      "W05-c002"
+     ],
+     "top_scores": [
+      31.5375,
+      9.5822,
+      9.5507,
+      9.3994,
+      8.8922
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E10",
+     "question": "《醉翁亭记》中“醉翁之意不在酒”的下一句是什么？",
+     "expected_docs": [
+      "G10"
+     ],
+     "returned_docs": [
+      "G10",
+      "W14",
+      "W10",
+      "W04",
+      "W09"
+     ],
+     "returned_chunk_ids": [
+      "G10-c001",
+      "W14-c016",
+      "W10-c041",
+      "W04-c015",
+      "W09-c002"
+     ],
+     "top_scores": [
+      66.7621,
+      17.0059,
+      12.7984,
+      8.2605,
+      8.0245
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E11",
+     "question": "《滕王阁序》中“落霞与孤鹜齐飞”的下一句是什么？",
+     "expected_docs": [
+      "G11"
+     ],
+     "returned_docs": [
+      "G11",
+      "G11",
+      "G11",
+      "W14",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G11-c001",
+      "G11-c003",
+      "G11-c002",
+      "W14-c016",
+      "W04-c015"
+     ],
+     "top_scores": [
+      32.2714,
+      31.7187,
+      26.7414,
+      17.0059,
+      8.2605
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E12",
+     "question": "《师说》中“师者”的经典定义是什么？",
+     "expected_docs": [
+      "G12"
+     ],
+     "returned_docs": [
+      "G12",
+      "G12",
+      "W01",
+      "W15",
+      "W06"
+     ],
+     "returned_chunk_ids": [
+      "G12-c002",
+      "G12-c001",
+      "W01-c001",
+      "W15-c003",
+      "W06-c001"
+     ],
+     "top_scores": [
+      11.3882,
+      9.711,
+      9.7061,
+      8.7326,
+      8.2803
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E13",
+     "question": "《前赤壁赋》开篇“清风徐来”的下一句是什么？",
+     "expected_docs": [
+      "G13"
+     ],
+     "returned_docs": [
+      "G13",
+      "G13",
+      "W14",
+      "W10",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G13-c002",
+      "G13-c001",
+      "W14-c016",
+      "W10-c040",
+      "W04-c015"
+     ],
+     "top_scores": [
+      31.0587,
+      28.1463,
+      14.148,
+      10.7283,
+      8.2605
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E14",
+     "question": "《兰亭集序》中“死生亦大矣”的下一句是什么？",
+     "expected_docs": [
+      "G14"
+     ],
+     "returned_docs": [
+      "G14",
+      "W14",
+      "W04",
+      "W03",
+      "G05"
+     ],
+     "returned_chunk_ids": [
+      "G14-c001",
+      "W14-c016",
+      "W04-c015",
+      "W03-c004",
+      "G05-c005"
+     ],
+     "top_scores": [
+      54.7461,
+      17.0059,
+      8.2605,
+      7.824,
+      7.34
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E15",
+     "question": "《桃花源记》中描写桃花林“芳草鲜美”之后的四字句是什么？",
+     "expected_docs": [
+      "G15"
+     ],
+     "returned_docs": [
+      "G15",
+      "W18",
+      "W14",
+      "W14",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "G15-c001",
+      "W18-c011",
+      "W14-c010",
+      "W14-c016",
+      "W18-c054"
+     ],
+     "top_scores": [
+      52.1494,
+      17.1404,
+      9.9847,
+      9.5822,
+      8.7945
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E16",
+     "question": "《前出师表》中，诸葛亮说“亲贤臣，远小人”是什么的原因？",
+     "expected_docs": [
+      "G16"
+     ],
+     "returned_docs": [
+      "G16",
+      "G16",
+      "W10",
+      "W01",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G16-c001",
+      "G16-c002",
+      "W10-c028",
+      "W01-c008",
+      "W04-c015"
+     ],
+     "top_scores": [
+      33.9746,
+      29.0483,
+      9.0285,
+      8.6078,
+      8.2605
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E17",
+     "question": "《茶经·一之源》开篇第一句是什么？",
+     "expected_docs": [
+      "G17"
+     ],
+     "returned_docs": [
+      "G17",
+      "G01",
+      "G01",
+      "W14",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "G17-c001",
+      "G01-c001",
+      "G01-c002",
+      "W14-c016",
+      "W18-c037"
+     ],
+     "top_scores": [
+      30.2976,
+      14.9214,
+      14.6746,
+      14.148,
+      8.4369
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E18",
+     "question": "《黄帝内经·上古天真论》说女子“二七”时什么至，任脉通？",
+     "expected_docs": [
+      "G18"
+     ],
+     "returned_docs": [
+      "G18",
+      "G18",
+      "G18",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "G18-c001",
+      "G18-c002",
+      "G18-c003",
+      "W25-c012",
+      "W25-c007"
+     ],
+     "top_scores": [
+      41.1306,
+      26.064,
+      20.7675,
+      20.3316,
+      19.1201
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E19",
+     "question": "《天工开物·自序》说把卷分前后，取的是什么之义？",
+     "expected_docs": [
+      "G19"
+     ],
+     "returned_docs": [
+      "G19",
+      "G19",
+      "W20",
+      "W20",
+      "W20"
+     ],
+     "returned_chunk_ids": [
+      "G19-c001",
+      "G19-c002",
+      "W20-c004",
+      "W20-c001",
+      "W20-c003"
+     ],
+     "top_scores": [
+      41.2634,
+      37.7027,
+      30.2541,
+      25.4373,
+      25.3
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E20",
+     "question": "《千字文》的开头两句是什么？",
+     "expected_docs": [
+      "G20"
+     ],
+     "returned_docs": [
+      "G20",
+      "G20",
+      "G20",
+      "W14",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G20-c003",
+      "G20-c001",
+      "G20-c002",
+      "W14-c016",
+      "W04-c015"
+     ],
+     "top_scores": [
+      17.8155,
+      17.1124,
+      17.1124,
+      9.5822,
+      8.2605
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E21",
+     "question": "《孟子》一书的学说出发点是什么？",
+     "expected_docs": [
+      "W03"
+     ],
+     "returned_docs": [
+      "W03",
+      "W03",
+      "W03",
+      "W03",
+      "W03"
+     ],
+     "returned_chunk_ids": [
+      "W03-c004",
+      "W03-c005",
+      "W03-c006",
+      "W03-c001",
+      "W03-c002"
+     ],
+     "top_scores": [
+      35.162,
+      17.6555,
+      12.2439,
+      8.9431,
+      8.7918
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E22",
+     "question": "《庄子》一书分为哪三部分？",
+     "expected_docs": [
+      "W04"
+     ],
+     "returned_docs": [
+      "W04",
+      "W04",
+      "W18",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "W04-c017",
+      "W04-c007",
+      "W18-c059",
+      "W04-c001",
+      "W04-c008"
+     ],
+     "top_scores": [
+      18.735,
+      14.4518,
+      10.2995,
+      9.5975,
+      9.3616
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E23",
+     "question": "《韩非子》是哪一学派的集大成之作？",
+     "expected_docs": [
+      "W05"
+     ],
+     "returned_docs": [
+      "W05",
+      "W08",
+      "W18",
+      "W05",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "W05-c001",
+      "W08-c013",
+      "W18-c050",
+      "W05-c019",
+      "W05-c018"
+     ],
+     "top_scores": [
+      25.9017,
+      24.5279,
+      19.5211,
+      14.0125,
+      12.3657
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E24",
+     "question": "《孙子兵法》全书共有多少篇？",
+     "expected_docs": [
+      "W06"
+     ],
+     "returned_docs": [
+      "W06",
+      "W06",
+      "W06",
+      "W06",
+      "W06"
+     ],
+     "returned_chunk_ids": [
+      "W06-c013",
+      "W06-c011",
+      "W06-c006",
+      "W06-c012",
+      "W06-c010"
+     ],
+     "top_scores": [
+      17.5402,
+      17.2251,
+      17.0494,
+      17.0183,
+      16.8268
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E25",
+     "question": "汉武帝尊《周易》《尚书》《诗经》《仪礼》《春秋》为什么？",
+     "expected_docs": [
+      "W07"
+     ],
+     "returned_docs": [
+      "W07",
+      "W07",
+      "W07",
+      "W08",
+      "W07"
+     ],
+     "returned_chunk_ids": [
+      "W07-c004",
+      "W07-c003",
+      "W07-c007",
+      "W08-c012",
+      "W07-c008"
+     ],
+     "top_scores": [
+      21.3053,
+      18.4863,
+      15.7389,
+      14.2975,
+      14.2039
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E26",
+     "question": "《山海经》旧题是谁所著？",
+     "expected_docs": [
+      "W12"
+     ],
+     "returned_docs": [
+      "W12",
+      "W12",
+      "W12",
+      "W12",
+      "W12"
+     ],
+     "returned_chunk_ids": [
+      "W12-c022",
+      "W12-c001",
+      "W12-c021",
+      "W12-c024",
+      "W12-c010"
+     ],
+     "top_scores": [
+      16.4992,
+      14.6913,
+      14.6545,
+      13.5186,
+      13.504
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E27",
+     "question": "《徐霞客游记》今传本共多少卷？",
+     "expected_docs": [
+      "W13"
+     ],
+     "returned_docs": [
+      "W13",
+      "W13",
+      "W13",
+      "W13",
+      "W13"
+     ],
+     "returned_chunk_ids": [
+      "W13-c001",
+      "W13-c003",
+      "W13-c004",
+      "W13-c006",
+      "W13-c002"
+     ],
+     "top_scores": [
+      43.7697,
+      39.1743,
+      37.8487,
+      36.5583,
+      35.0531
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E28",
+     "question": "《诗经》收录了多少篇诗歌？",
+     "expected_docs": [
+      "W14"
+     ],
+     "returned_docs": [
+      "W14",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W14-c011",
+      "W14-c001",
+      "W14-c012",
+      "W14-c009",
+      "W14-c006"
+     ],
+     "top_scores": [
+      23.2668,
+      18.3615,
+      16.9558,
+      9.5382,
+      7.0121
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E29",
+     "question": "西汉时，是谁把屈原、宋玉等人的作品编辑成集并命名为《楚辞》？",
+     "expected_docs": [
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W15",
+      "W03",
+      "W15",
+      "W28"
+     ],
+     "returned_chunk_ids": [
+      "W15-c001",
+      "W15-c002",
+      "W03-c002",
+      "W15-c003",
+      "W28-c017"
+     ],
+     "top_scores": [
+      85.2754,
+      31.741,
+      17.3756,
+      16.9011,
+      14.0116
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E30",
+     "question": "《文心雕龙》的作者是谁？",
+     "expected_docs": [
+      "W16"
+     ],
+     "returned_docs": [
+      "W16",
+      "W16",
+      "W16",
+      "W16",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W16-c001",
+      "W16-c002",
+      "W16-c003",
+      "W16-c004",
+      "W14-c011"
+     ],
+     "top_scores": [
+      34.2225,
+      30.2741,
+      27.473,
+      27.2769,
+      13.8431
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E31",
+     "question": "《齐民要术》的作者是谁？",
+     "expected_docs": [
+      "W22"
+     ],
+     "returned_docs": [
+      "W22",
+      "W22",
+      "W22",
+      "W22",
+      "W22"
+     ],
+     "returned_chunk_ids": [
+      "W22-c005",
+      "W22-c002",
+      "W22-c001",
+      "W22-c004",
+      "W22-c003"
+     ],
+     "top_scores": [
+      28.1399,
+      27.747,
+      27.7134,
+      26.2185,
+      25.4424
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E32",
+     "question": "《黄帝内经》包括哪两部分？",
+     "expected_docs": [
+      "W25"
+     ],
+     "returned_docs": [
+      "W25",
+      "W25",
+      "W25",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "W25-c001",
+      "W25-c012",
+      "W25-c010",
+      "W25-c008",
+      "W25-c007"
+     ],
+     "top_scores": [
+      26.5422,
+      20.3316,
+      20.1147,
+      20.0526,
+      19.1201
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E33",
+     "question": "《说文解字》按多少个部首编排？正文收字多少？",
+     "expected_docs": [
+      "W26"
+     ],
+     "returned_docs": [
+      "W26",
+      "W26",
+      "W26",
+      "W26",
+      "W26"
+     ],
+     "returned_chunk_ids": [
+      "W26-c004",
+      "W26-c001",
+      "W26-c011",
+      "W26-c002",
+      "W26-c009"
+     ],
+     "top_scores": [
+      46.1301,
+      31.5208,
+      31.3467,
+      24.813,
+      22.842
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E34",
+     "question": "《四库全书》按哪四部分类？",
+     "expected_docs": [
+      "W28"
+     ],
+     "returned_docs": [
+      "W28",
+      "W28",
+      "W28",
+      "W28",
+      "W22"
+     ],
+     "returned_chunk_ids": [
+      "W28-c001",
+      "W28-c045",
+      "W28-c003",
+      "W28-c046",
+      "W22-c005"
+     ],
+     "top_scores": [
+      22.9801,
+      18.8757,
+      16.8766,
+      16.4661,
+      15.987
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E35",
+     "question": "《天工开物》《梦溪笔谈》《本草纲目》的作者分别是谁？",
+     "expected_docs": [
+      "W20",
+      "W21",
+      "W24"
+     ],
+     "returned_docs": [
+      "W20",
+      "W24",
+      "G19",
+      "W24",
+      "W20"
+     ],
+     "returned_chunk_ids": [
+      "W20-c004",
+      "W24-c001",
+      "G19-c002",
+      "W24-c005",
+      "W20-c001"
+     ],
+     "top_scores": [
+      30.2541,
+      30.0076,
+      28.8984,
+      27.6635,
+      27.1156
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 0.6666666666666666,
+     "first_rank": 1
+    },
+    {
+     "id": "E36",
+     "question": "《史记》和《汉书》同属哪一种史书体例？它们的作者分别是谁？",
+     "expected_docs": [
+      "W08",
+      "W09"
+     ],
+     "returned_docs": [
+      "W08",
+      "W01",
+      "W09",
+      "W09",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W08-c001",
+      "W01-c008",
+      "W09-c001",
+      "W09-c003",
+      "W14-c004"
+     ],
+     "top_scores": [
+      18.7051,
+      17.5756,
+      17.0897,
+      16.182,
+      13.2203
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E37",
+     "question": "《左传》和《资治通鉴》都属于哪一种体裁的史书？",
+     "expected_docs": [
+      "W11",
+      "W10"
+     ],
+     "returned_docs": [
+      "W11",
+      "W10",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W11-c004",
+      "W10-c004",
+      "W10-c023",
+      "W10-c005",
+      "W10-c030"
+     ],
+     "top_scores": [
+      20.9074,
+      19.574,
+      18.431,
+      18.0825,
+      17.9873
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E38",
+     "question": "《论语》和《老子》分别属于哪一学派的经典？",
+     "expected_docs": [
+      "W01",
+      "W02"
+     ],
+     "returned_docs": [
+      "W02",
+      "W01",
+      "W02",
+      "W01",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "W02-c027",
+      "W01-c001",
+      "W02-c001",
+      "W01-c008",
+      "W01-c006"
+     ],
+     "top_scores": [
+      19.9714,
+      16.878,
+      14.3321,
+      13.3823,
+      11.692
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E39",
+     "question": "《世说新语》《聊斋志异》《红楼梦》分别属于什么类型的小说？",
+     "expected_docs": [
+      "W17",
+      "W19",
+      "W18"
+     ],
+     "returned_docs": [
+      "W17",
+      "W19",
+      "W17",
+      "W17",
+      "W17"
+     ],
+     "returned_chunk_ids": [
+      "W17-c002",
+      "W19-c019",
+      "W17-c004",
+      "W17-c001",
+      "W17-c003"
+     ],
+     "top_scores": [
+      35.6896,
+      30.1193,
+      29.8868,
+      29.2325,
+      27.9153
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 0.6666666666666666,
+     "first_rank": 1
+    },
+    {
+     "id": "E40",
+     "question": "《资治通鉴》全书共多少卷？",
+     "expected_docs": [
+      "W10"
+     ],
+     "returned_docs": [
+      "W10",
+      "W10",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W10-c042",
+      "W10-c015",
+      "W10-c020",
+      "W10-c008",
+      "W10-c023"
+     ],
+     "top_scores": [
+      16.4646,
+      16.2783,
+      15.8535,
+      15.8302,
+      15.8075
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E41",
+     "question": "《红楼梦》的作者通常认为是谁？",
+     "expected_docs": [
+      "W18"
+     ],
+     "returned_docs": [
+      "W18",
+      "W18",
+      "W11",
+      "W18",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W18-c044",
+      "W18-c049",
+      "W11-c002",
+      "W18-c043",
+      "W18-c059"
+     ],
+     "top_scores": [
+      21.1784,
+      18.9545,
+      17.809,
+      15.8361,
+      15.8221
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E42",
+     "question": "《诗经》收录了屈原的《离骚》吗？",
+     "expected_docs": [
+      "W14",
+      "W15"
+     ],
+     "returned_docs": [
+      "W14",
+      "W15",
+      "W14",
+      "W15",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "W14-c008",
+      "W15-c001",
+      "W14-c001",
+      "W15-c003",
+      "G08-c008"
+     ],
+     "top_scores": [
+      24.8069,
+      12.6128,
+      11.8855,
+      11.5397,
+      8.2209
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    }
+   ]
+  },
+  "dense": {
+   "summary": {
+    "mode": "dense",
+    "label": "Dense (bge-small-zh)",
+    "n": 42,
+    "k": 5,
+    "hit@1": 95.2,
+    "hit@3": 95.2,
+    "hit@5": 97.6,
+    "mrr@5": 0.958,
+    "doc_recall@5": 96.0,
+    "avg_latency_s": 0.02,
+    "p95_latency_s": 0.004,
+    "total_seconds": 0.9
+   },
+   "per_question": [
+    {
+     "id": "E01",
+     "question": "《论语·学而第一》中，“学而时习之”的下一句是什么？",
+     "expected_docs": [
+      "G01"
+     ],
+     "returned_docs": [
+      "G01",
+      "G01",
+      "W01",
+      "W01",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "G01-c001",
+      "G01-c002",
+      "W01-c001",
+      "W01-c005",
+      "W01-c009"
+     ],
+     "top_scores": [
+      0.6305,
+      0.6127,
+      0.6057,
+      0.5908,
+      0.5906
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E02",
+     "question": "《老子》（汇校版）第一章开头“道，可道也，非恒道也”之后，紧接着的一句是什么？",
+     "expected_docs": [
+      "G02"
+     ],
+     "returned_docs": [
+      "G02",
+      "G02",
+      "W02",
+      "G02",
+      "W02"
+     ],
+     "returned_chunk_ids": [
+      "G02-c001",
+      "G02-c005",
+      "W02-c007",
+      "G02-c004",
+      "W02-c002"
+     ],
+     "top_scores": [
+      0.6756,
+      0.6664,
+      0.6641,
+      0.6606,
+      0.6557
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E03",
+     "question": "《大学》开篇提出的“三纲领”是什么？",
+     "expected_docs": [
+      "G03"
+     ],
+     "returned_docs": [
+      "W24",
+      "W01",
+      "W01",
+      "W10",
+      "W28"
+     ],
+     "returned_chunk_ids": [
+      "W24-c005",
+      "W01-c003",
+      "W01-c008",
+      "W10-c024",
+      "W28-c028"
+     ],
+     "top_scores": [
+      0.5199,
+      0.5153,
+      0.5074,
+      0.4899,
+      0.4892
+     ],
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "mrr@5": 0.0,
+     "doc_recall@5": 0.0,
+     "first_rank": null
+    },
+    {
+     "id": "E04",
+     "question": "《中庸》说：“中也者，______也；和也者，______也。”请填空。",
+     "expected_docs": [
+      "G04"
+     ],
+     "returned_docs": [
+      "G04",
+      "G04",
+      "G04",
+      "G04",
+      "G16"
+     ],
+     "returned_chunk_ids": [
+      "G04-c001",
+      "G04-c002",
+      "G04-c007",
+      "G04-c010",
+      "G16-c001"
+     ],
+     "top_scores": [
+      0.71,
+      0.6409,
+      0.5964,
+      0.5885,
+      0.5849
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E05",
+     "question": "《逍遥游》开头“北冥有鱼，其名为鲲”之后，写鲲化成了什么？",
+     "expected_docs": [
+      "G05"
+     ],
+     "returned_docs": [
+      "G05",
+      "G05",
+      "W04",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G05-c001",
+      "G05-c002",
+      "W04-c003",
+      "W04-c004",
+      "W04-c015"
+     ],
+     "top_scores": [
+      0.6517,
+      0.5962,
+      0.5773,
+      0.5637,
+      0.5526
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E06",
+     "question": "《孙子兵法·始计第一》中“经之以五事”的“五事”指哪五项？",
+     "expected_docs": [
+      "G06"
+     ],
+     "returned_docs": [
+      "G06",
+      "G06",
+      "W06",
+      "G06",
+      "G06"
+     ],
+     "returned_chunk_ids": [
+      "G06-c019",
+      "G06-c001",
+      "W06-c003",
+      "G06-c005",
+      "G06-c007"
+     ],
+     "top_scores": [
+      0.6703,
+      0.67,
+      0.6581,
+      0.6433,
+      0.6421
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E07",
+     "question": "《诗经·关雎》开头两句是什么？",
+     "expected_docs": [
+      "G07"
+     ],
+     "returned_docs": [
+      "G07",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "G07-c001",
+      "W14-c001",
+      "W14-c012",
+      "W14-c015",
+      "W14-c007"
+     ],
+     "top_scores": [
+      0.7066,
+      0.6187,
+      0.6117,
+      0.6023,
+      0.5979
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E08",
+     "question": "《离骚》开头“帝高阳之苗裔兮”的下一句是什么？",
+     "expected_docs": [
+      "G08"
+     ],
+     "returned_docs": [
+      "G08",
+      "G08",
+      "G08",
+      "G08",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "G08-c008",
+      "G08-c001",
+      "G08-c005",
+      "G08-c003",
+      "G08-c006"
+     ],
+     "top_scores": [
+      0.6359,
+      0.6229,
+      0.6057,
+      0.5977,
+      0.5922
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E09",
+     "question": "《岳阳楼记》中表达先忧后乐思想的名句是什么？",
+     "expected_docs": [
+      "G09"
+     ],
+     "returned_docs": [
+      "G09",
+      "W18",
+      "W18",
+      "W18",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G09-c001",
+      "W18-c052",
+      "W18-c026",
+      "W18-c023",
+      "W04-c017"
+     ],
+     "top_scores": [
+      0.6285,
+      0.5312,
+      0.53,
+      0.5289,
+      0.5284
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E10",
+     "question": "《醉翁亭记》中“醉翁之意不在酒”的下一句是什么？",
+     "expected_docs": [
+      "G10"
+     ],
+     "returned_docs": [
+      "G10",
+      "G05",
+      "W14",
+      "G14",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G10-c001",
+      "G05-c003",
+      "W14-c016",
+      "G14-c001",
+      "W04-c017"
+     ],
+     "top_scores": [
+      0.6323,
+      0.5201,
+      0.5151,
+      0.4985,
+      0.4981
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E11",
+     "question": "《滕王阁序》中“落霞与孤鹜齐飞”的下一句是什么？",
+     "expected_docs": [
+      "G11"
+     ],
+     "returned_docs": [
+      "G11",
+      "G05",
+      "G11",
+      "G13",
+      "G11"
+     ],
+     "returned_chunk_ids": [
+      "G11-c003",
+      "G05-c003",
+      "G11-c002",
+      "G13-c001",
+      "G11-c001"
+     ],
+     "top_scores": [
+      0.5782,
+      0.5293,
+      0.5265,
+      0.5206,
+      0.5117
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E12",
+     "question": "《师说》中“师者”的经典定义是什么？",
+     "expected_docs": [
+      "G12"
+     ],
+     "returned_docs": [
+      "G12",
+      "G12",
+      "W02",
+      "W04",
+      "W02"
+     ],
+     "returned_chunk_ids": [
+      "G12-c002",
+      "G12-c001",
+      "W02-c020",
+      "W04-c010",
+      "W02-c021"
+     ],
+     "top_scores": [
+      0.6416,
+      0.622,
+      0.5204,
+      0.5147,
+      0.5073
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E13",
+     "question": "《前赤壁赋》开篇“清风徐来”的下一句是什么？",
+     "expected_docs": [
+      "G13"
+     ],
+     "returned_docs": [
+      "G13",
+      "G13",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "G13-c001",
+      "G13-c002",
+      "W10-c040",
+      "W10-c014",
+      "W10-c033"
+     ],
+     "top_scores": [
+      0.605,
+      0.5814,
+      0.5256,
+      0.524,
+      0.5225
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E14",
+     "question": "《兰亭集序》中“死生亦大矣”的下一句是什么？",
+     "expected_docs": [
+      "G14"
+     ],
+     "returned_docs": [
+      "G14",
+      "G02",
+      "G02",
+      "G02",
+      "G02"
+     ],
+     "returned_chunk_ids": [
+      "G14-c001",
+      "G02-c015",
+      "G02-c007",
+      "G02-c014",
+      "G02-c010"
+     ],
+     "top_scores": [
+      0.6333,
+      0.5784,
+      0.5452,
+      0.5355,
+      0.5339
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E15",
+     "question": "《桃花源记》中描写桃花林“芳草鲜美”之后的四字句是什么？",
+     "expected_docs": [
+      "G15"
+     ],
+     "returned_docs": [
+      "G15",
+      "W19",
+      "W14",
+      "W18",
+      "G10"
+     ],
+     "returned_chunk_ids": [
+      "G15-c001",
+      "W19-c002",
+      "W14-c016",
+      "W18-c058",
+      "G10-c001"
+     ],
+     "top_scores": [
+      0.6684,
+      0.5144,
+      0.5092,
+      0.502,
+      0.5006
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E16",
+     "question": "《前出师表》中，诸葛亮说“亲贤臣，远小人”是什么的原因？",
+     "expected_docs": [
+      "G16"
+     ],
+     "returned_docs": [
+      "G16",
+      "G16",
+      "G12",
+      "W05",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "G16-c001",
+      "G16-c002",
+      "G12-c002",
+      "W05-c016",
+      "W05-c011"
+     ],
+     "top_scores": [
+      0.6189,
+      0.6091,
+      0.5528,
+      0.5475,
+      0.5452
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E17",
+     "question": "《茶经·一之源》开篇第一句是什么？",
+     "expected_docs": [
+      "G17"
+     ],
+     "returned_docs": [
+      "G17",
+      "W04",
+      "W14",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G17-c001",
+      "W04-c013",
+      "W14-c011",
+      "W04-c014",
+      "W04-c012"
+     ],
+     "top_scores": [
+      0.6764,
+      0.5367,
+      0.5154,
+      0.5104,
+      0.5103
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E18",
+     "question": "《黄帝内经·上古天真论》说女子“二七”时什么至，任脉通？",
+     "expected_docs": [
+      "G18"
+     ],
+     "returned_docs": [
+      "G18",
+      "G18",
+      "W25",
+      "W25",
+      "G18"
+     ],
+     "returned_chunk_ids": [
+      "G18-c001",
+      "G18-c002",
+      "W25-c001",
+      "W25-c003",
+      "G18-c008"
+     ],
+     "top_scores": [
+      0.6547,
+      0.5913,
+      0.581,
+      0.5801,
+      0.5759
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E19",
+     "question": "《天工开物·自序》说把卷分前后，取的是什么之义？",
+     "expected_docs": [
+      "G19"
+     ],
+     "returned_docs": [
+      "G19",
+      "W20",
+      "W20",
+      "G19",
+      "W20"
+     ],
+     "returned_chunk_ids": [
+      "G19-c001",
+      "W20-c003",
+      "W20-c004",
+      "G19-c002",
+      "W20-c001"
+     ],
+     "top_scores": [
+      0.6675,
+      0.608,
+      0.5882,
+      0.5859,
+      0.5733
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E20",
+     "question": "《千字文》的开头两句是什么？",
+     "expected_docs": [
+      "G20"
+     ],
+     "returned_docs": [
+      "G20",
+      "G20",
+      "G20",
+      "W26",
+      "W26"
+     ],
+     "returned_chunk_ids": [
+      "G20-c003",
+      "G20-c002",
+      "G20-c001",
+      "W26-c002",
+      "W26-c003"
+     ],
+     "top_scores": [
+      0.5948,
+      0.5652,
+      0.5582,
+      0.5568,
+      0.5336
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E21",
+     "question": "《孟子》一书的学说出发点是什么？",
+     "expected_docs": [
+      "W03"
+     ],
+     "returned_docs": [
+      "W03",
+      "W03",
+      "W03",
+      "W03",
+      "W03"
+     ],
+     "returned_chunk_ids": [
+      "W03-c004",
+      "W03-c002",
+      "W03-c005",
+      "W03-c001",
+      "W03-c003"
+     ],
+     "top_scores": [
+      0.7129,
+      0.708,
+      0.6951,
+      0.6933,
+      0.678
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E22",
+     "question": "《庄子》一书分为哪三部分？",
+     "expected_docs": [
+      "W04"
+     ],
+     "returned_docs": [
+      "W04",
+      "W04",
+      "W04",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "W04-c001",
+      "W04-c002",
+      "W04-c007",
+      "W04-c003",
+      "W04-c017"
+     ],
+     "top_scores": [
+      0.7159,
+      0.6747,
+      0.6688,
+      0.6557,
+      0.6545
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E23",
+     "question": "《韩非子》是哪一学派的集大成之作？",
+     "expected_docs": [
+      "W05"
+     ],
+     "returned_docs": [
+      "W05",
+      "W05",
+      "W05",
+      "W05",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "W05-c001",
+      "W05-c019",
+      "W05-c006",
+      "W05-c002",
+      "W05-c003"
+     ],
+     "top_scores": [
+      0.6672,
+      0.6634,
+      0.6402,
+      0.6057,
+      0.6043
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E24",
+     "question": "《孙子兵法》全书共有多少篇？",
+     "expected_docs": [
+      "W06"
+     ],
+     "returned_docs": [
+      "W06",
+      "W06",
+      "W06",
+      "G06",
+      "W06"
+     ],
+     "returned_chunk_ids": [
+      "W06-c001",
+      "W06-c006",
+      "W06-c007",
+      "G06-c001",
+      "W06-c010"
+     ],
+     "top_scores": [
+      0.744,
+      0.7304,
+      0.7297,
+      0.7057,
+      0.6877
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E25",
+     "question": "汉武帝尊《周易》《尚书》《诗经》《仪礼》《春秋》为什么？",
+     "expected_docs": [
+      "W07"
+     ],
+     "returned_docs": [
+      "W14",
+      "W14",
+      "W01",
+      "W07",
+      "W07"
+     ],
+     "returned_chunk_ids": [
+      "W14-c002",
+      "W14-c004",
+      "W01-c003",
+      "W07-c006",
+      "W07-c008"
+     ],
+     "top_scores": [
+      0.6528,
+      0.6451,
+      0.6387,
+      0.6331,
+      0.6317
+     ],
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 1,
+     "mrr@5": 0.25,
+     "doc_recall@5": 1.0,
+     "first_rank": 4
+    },
+    {
+     "id": "E26",
+     "question": "《山海经》旧题是谁所著？",
+     "expected_docs": [
+      "W12"
+     ],
+     "returned_docs": [
+      "W12",
+      "W12",
+      "W12",
+      "W12",
+      "W12"
+     ],
+     "returned_chunk_ids": [
+      "W12-c004",
+      "W12-c002",
+      "W12-c007",
+      "W12-c001",
+      "W12-c005"
+     ],
+     "top_scores": [
+      0.7031,
+      0.6998,
+      0.6978,
+      0.6965,
+      0.6866
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E27",
+     "question": "《徐霞客游记》今传本共多少卷？",
+     "expected_docs": [
+      "W13"
+     ],
+     "returned_docs": [
+      "W13",
+      "W13",
+      "W13",
+      "W13",
+      "W13"
+     ],
+     "returned_chunk_ids": [
+      "W13-c004",
+      "W13-c001",
+      "W13-c003",
+      "W13-c002",
+      "W13-c006"
+     ],
+     "top_scores": [
+      0.7546,
+      0.7426,
+      0.724,
+      0.695,
+      0.6698
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E28",
+     "question": "《诗经》收录了多少篇诗歌？",
+     "expected_docs": [
+      "W14"
+     ],
+     "returned_docs": [
+      "W14",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W14-c001",
+      "W14-c003",
+      "W14-c002",
+      "W14-c015",
+      "W14-c005"
+     ],
+     "top_scores": [
+      0.7624,
+      0.7046,
+      0.6879,
+      0.6641,
+      0.657
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E29",
+     "question": "西汉时，是谁把屈原、宋玉等人的作品编辑成集并命名为《楚辞》？",
+     "expected_docs": [
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W15",
+      "W15",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W15-c001",
+      "W15-c002",
+      "W15-c003",
+      "W14-c004",
+      "W14-c007"
+     ],
+     "top_scores": [
+      0.7136,
+      0.6606,
+      0.6422,
+      0.5798,
+      0.5777
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E30",
+     "question": "《文心雕龙》的作者是谁？",
+     "expected_docs": [
+      "W16"
+     ],
+     "returned_docs": [
+      "W16",
+      "W16",
+      "W16",
+      "W16",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W16-c001",
+      "W16-c004",
+      "W16-c002",
+      "W16-c003",
+      "W18-c059"
+     ],
+     "top_scores": [
+      0.7115,
+      0.6583,
+      0.6562,
+      0.6409,
+      0.5049
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E31",
+     "question": "《齐民要术》的作者是谁？",
+     "expected_docs": [
+      "W22"
+     ],
+     "returned_docs": [
+      "W22",
+      "W22",
+      "W22",
+      "W22",
+      "W22"
+     ],
+     "returned_chunk_ids": [
+      "W22-c001",
+      "W22-c003",
+      "W22-c002",
+      "W22-c005",
+      "W22-c004"
+     ],
+     "top_scores": [
+      0.7117,
+      0.6792,
+      0.6549,
+      0.6049,
+      0.6008
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E32",
+     "question": "《黄帝内经》包括哪两部分？",
+     "expected_docs": [
+      "W25"
+     ],
+     "returned_docs": [
+      "W25",
+      "W25",
+      "W25",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "W25-c001",
+      "W25-c002",
+      "W25-c006",
+      "W25-c005",
+      "W25-c011"
+     ],
+     "top_scores": [
+      0.759,
+      0.737,
+      0.7365,
+      0.7257,
+      0.7061
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E33",
+     "question": "《说文解字》按多少个部首编排？正文收字多少？",
+     "expected_docs": [
+      "W26"
+     ],
+     "returned_docs": [
+      "W26",
+      "W26",
+      "W26",
+      "W26",
+      "W26"
+     ],
+     "returned_chunk_ids": [
+      "W26-c004",
+      "W26-c011",
+      "W26-c001",
+      "W26-c008",
+      "W26-c005"
+     ],
+     "top_scores": [
+      0.7767,
+      0.7131,
+      0.7003,
+      0.7002,
+      0.6971
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E34",
+     "question": "《四库全书》按哪四部分类？",
+     "expected_docs": [
+      "W28"
+     ],
+     "returned_docs": [
+      "W28",
+      "W28",
+      "W28",
+      "W28",
+      "W28"
+     ],
+     "returned_chunk_ids": [
+      "W28-c001",
+      "W28-c026",
+      "W28-c014",
+      "W28-c018",
+      "W28-c002"
+     ],
+     "top_scores": [
+      0.7731,
+      0.738,
+      0.7345,
+      0.7314,
+      0.7298
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E35",
+     "question": "《天工开物》《梦溪笔谈》《本草纲目》的作者分别是谁？",
+     "expected_docs": [
+      "W20",
+      "W21",
+      "W24"
+     ],
+     "returned_docs": [
+      "W21",
+      "W21",
+      "W24",
+      "W21",
+      "W21"
+     ],
+     "returned_chunk_ids": [
+      "W21-c001",
+      "W21-c002",
+      "W24-c005",
+      "W21-c004",
+      "W21-c012"
+     ],
+     "top_scores": [
+      0.6683,
+      0.667,
+      0.6644,
+      0.6471,
+      0.6397
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 0.6666666666666666,
+     "first_rank": 1
+    },
+    {
+     "id": "E36",
+     "question": "《史记》和《汉书》同属哪一种史书体例？它们的作者分别是谁？",
+     "expected_docs": [
+      "W08",
+      "W09"
+     ],
+     "returned_docs": [
+      "W09",
+      "W09",
+      "W09",
+      "W08",
+      "W09"
+     ],
+     "returned_chunk_ids": [
+      "W09-c009",
+      "W09-c003",
+      "W09-c001",
+      "W08-c001",
+      "W09-c007"
+     ],
+     "top_scores": [
+      0.7399,
+      0.7391,
+      0.7286,
+      0.702,
+      0.68
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E37",
+     "question": "《左传》和《资治通鉴》都属于哪一种体裁的史书？",
+     "expected_docs": [
+      "W11",
+      "W10"
+     ],
+     "returned_docs": [
+      "W10",
+      "W10",
+      "W11",
+      "W11",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W10-c019",
+      "W10-c008",
+      "W11-c002",
+      "W11-c001",
+      "W10-c002"
+     ],
+     "top_scores": [
+      0.697,
+      0.695,
+      0.6881,
+      0.6757,
+      0.6744
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E38",
+     "question": "《论语》和《老子》分别属于哪一学派的经典？",
+     "expected_docs": [
+      "W01",
+      "W02"
+     ],
+     "returned_docs": [
+      "W02",
+      "W02",
+      "W02",
+      "W01",
+      "W02"
+     ],
+     "returned_chunk_ids": [
+      "W02-c007",
+      "W02-c002",
+      "W02-c018",
+      "W01-c001",
+      "W02-c001"
+     ],
+     "top_scores": [
+      0.72,
+      0.7079,
+      0.6948,
+      0.6913,
+      0.6904
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E39",
+     "question": "《世说新语》《聊斋志异》《红楼梦》分别属于什么类型的小说？",
+     "expected_docs": [
+      "W17",
+      "W19",
+      "W18"
+     ],
+     "returned_docs": [
+      "W19",
+      "W19",
+      "W19",
+      "W19",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W19-c020",
+      "W19-c003",
+      "W19-c001",
+      "W19-c016",
+      "W18-c062"
+     ],
+     "top_scores": [
+      0.7033,
+      0.69,
+      0.6859,
+      0.6821,
+      0.6807
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 0.6666666666666666,
+     "first_rank": 1
+    },
+    {
+     "id": "E40",
+     "question": "《资治通鉴》全书共多少卷？",
+     "expected_docs": [
+      "W10"
+     ],
+     "returned_docs": [
+      "W10",
+      "W10",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W10-c008",
+      "W10-c020",
+      "W10-c002",
+      "W10-c006",
+      "W10-c003"
+     ],
+     "top_scores": [
+      0.7683,
+      0.7508,
+      0.748,
+      0.7423,
+      0.7415
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E41",
+     "question": "《红楼梦》的作者通常认为是谁？",
+     "expected_docs": [
+      "W18"
+     ],
+     "returned_docs": [
+      "W18",
+      "W18",
+      "W18",
+      "W18",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W18-c049",
+      "W18-c006",
+      "W18-c047",
+      "W18-c059",
+      "W18-c001"
+     ],
+     "top_scores": [
+      0.7439,
+      0.7137,
+      0.7079,
+      0.7055,
+      0.6971
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E42",
+     "question": "《诗经》收录了屈原的《离骚》吗？",
+     "expected_docs": [
+      "W14",
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W15-c001",
+      "W14-c001",
+      "W14-c004",
+      "W14-c002",
+      "W14-c003"
+     ],
+     "top_scores": [
+      0.6491,
+      0.6291,
+      0.6152,
+      0.6139,
+      0.6121
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    }
+   ]
+  },
+  "hybrid": {
+   "summary": {
+    "mode": "hybrid",
+    "label": "BM25+Dense RRF",
+    "n": 42,
+    "k": 5,
+    "hit@1": 97.6,
+    "hit@3": 97.6,
+    "hit@5": 97.6,
+    "mrr@5": 0.976,
+    "doc_recall@5": 96.8,
+    "avg_latency_s": 0.002,
+    "p95_latency_s": 0.003,
+    "total_seconds": 0.1
+   },
+   "per_question": [
+    {
+     "id": "E01",
+     "question": "《论语·学而第一》中，“学而时习之”的下一句是什么？",
+     "expected_docs": [
+      "G01"
+     ],
+     "returned_docs": [
+      "G01",
+      "G01",
+      "W01",
+      "W01",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "G01-c001",
+      "G01-c002",
+      "W01-c003",
+      "W01-c001",
+      "W01-c008"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0325,
+      0.0308,
+      0.0292,
+      0.0285
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E02",
+     "question": "《老子》（汇校版）第一章开头“道，可道也，非恒道也”之后，紧接着的一句是什么？",
+     "expected_docs": [
+      "G02"
+     ],
+     "returned_docs": [
+      "G02",
+      "G02",
+      "G02",
+      "G02",
+      "G02"
+     ],
+     "returned_chunk_ids": [
+      "G02-c001",
+      "G02-c005",
+      "G02-c004",
+      "G02-c011",
+      "G02-c016"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0323,
+      0.031,
+      0.0304,
+      0.0303
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E03",
+     "question": "《大学》开篇提出的“三纲领”是什么？",
+     "expected_docs": [
+      "G03"
+     ],
+     "returned_docs": [
+      "W28",
+      "W01",
+      "W02",
+      "W18",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "W28-c028",
+      "W01-c008",
+      "W02-c026",
+      "W18-c068",
+      "W05-c016"
+     ],
+     "top_scores": [
+      0.0315,
+      0.0284,
+      0.0275,
+      0.0249,
+      0.024
+     ],
+     "hit@1": 0,
+     "hit@3": 0,
+     "hit@5": 0,
+     "mrr@5": 0.0,
+     "doc_recall@5": 0.0,
+     "first_rank": null
+    },
+    {
+     "id": "E04",
+     "question": "《中庸》说：“中也者，______也；和也者，______也。”请填空。",
+     "expected_docs": [
+      "G04"
+     ],
+     "returned_docs": [
+      "G04",
+      "G04",
+      "G04",
+      "G04",
+      "G04"
+     ],
+     "returned_chunk_ids": [
+      "G04-c001",
+      "G04-c002",
+      "G04-c010",
+      "G04-c009",
+      "G04-c007"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0313,
+      0.0303,
+      0.0296,
+      0.0292
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E05",
+     "question": "《逍遥游》开头“北冥有鱼，其名为鲲”之后，写鲲化成了什么？",
+     "expected_docs": [
+      "G05"
+     ],
+     "returned_docs": [
+      "G05",
+      "G05",
+      "G05",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G05-c001",
+      "G05-c002",
+      "G05-c003",
+      "W04-c004",
+      "W04-c015"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0323,
+      0.031,
+      0.0308,
+      0.0301
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E06",
+     "question": "《孙子兵法·始计第一》中“经之以五事”的“五事”指哪五项？",
+     "expected_docs": [
+      "G06"
+     ],
+     "returned_docs": [
+      "G06",
+      "W06",
+      "W06",
+      "G06",
+      "G06"
+     ],
+     "returned_chunk_ids": [
+      "G06-c001",
+      "W06-c003",
+      "W06-c002",
+      "G06-c012",
+      "G06-c007"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0315,
+      0.0313,
+      0.0304,
+      0.0295
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E07",
+     "question": "《诗经·关雎》开头两句是什么？",
+     "expected_docs": [
+      "G07"
+     ],
+     "returned_docs": [
+      "G07",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "G07-c001",
+      "W14-c001",
+      "W14-c003",
+      "W14-c016",
+      "W14-c007"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0318,
+      0.0301,
+      0.03,
+      0.0295
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E08",
+     "question": "《离骚》开头“帝高阳之苗裔兮”的下一句是什么？",
+     "expected_docs": [
+      "G08"
+     ],
+     "returned_docs": [
+      "G08",
+      "G08",
+      "W14",
+      "G08",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "G08-c001",
+      "G08-c008",
+      "W14-c016",
+      "G08-c005",
+      "G08-c003"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0318,
+      0.0308,
+      0.0308,
+      0.0308
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E09",
+     "question": "《岳阳楼记》中表达先忧后乐思想的名句是什么？",
+     "expected_docs": [
+      "G09"
+     ],
+     "returned_docs": [
+      "G09",
+      "W14",
+      "W04",
+      "W03",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "G09-c001",
+      "W14-c016",
+      "W04-c007",
+      "W03-c004",
+      "W18-c052"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0271,
+      0.0233,
+      0.0218,
+      0.0161
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E10",
+     "question": "《醉翁亭记》中“醉翁之意不在酒”的下一句是什么？",
+     "expected_docs": [
+      "G10"
+     ],
+     "returned_docs": [
+      "G10",
+      "W14",
+      "W04",
+      "W10",
+      "G11"
+     ],
+     "returned_chunk_ids": [
+      "G10-c001",
+      "W14-c016",
+      "W04-c015",
+      "W10-c041",
+      "G11-c002"
+     ],
+     "top_scores": [
+      0.0328,
+      0.032,
+      0.0293,
+      0.0264,
+      0.0252
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E11",
+     "question": "《滕王阁序》中“落霞与孤鹜齐飞”的下一句是什么？",
+     "expected_docs": [
+      "G11"
+     ],
+     "returned_docs": [
+      "G11",
+      "G11",
+      "G11",
+      "W14",
+      "W15"
+     ],
+     "returned_chunk_ids": [
+      "G11-c003",
+      "G11-c001",
+      "G11-c002",
+      "W14-c016",
+      "W15-c003"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0318,
+      0.0317,
+      0.0303,
+      0.0224
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E12",
+     "question": "《师说》中“师者”的经典定义是什么？",
+     "expected_docs": [
+      "G12"
+     ],
+     "returned_docs": [
+      "G12",
+      "G12",
+      "W07",
+      "W01",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "G12-c002",
+      "G12-c001",
+      "W07-c004",
+      "W01-c001",
+      "W01-c008"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0323,
+      0.0294,
+      0.0281,
+      0.0278
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E13",
+     "question": "《前赤壁赋》开篇“清风徐来”的下一句是什么？",
+     "expected_docs": [
+      "G13"
+     ],
+     "returned_docs": [
+      "G13",
+      "G13",
+      "W10",
+      "W10",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "G13-c001",
+      "G13-c002",
+      "W10-c040",
+      "W10-c013",
+      "W14-c016"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0325,
+      0.0315,
+      0.029,
+      0.0269
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E14",
+     "question": "《兰亭集序》中“死生亦大矣”的下一句是什么？",
+     "expected_docs": [
+      "G14"
+     ],
+     "returned_docs": [
+      "G14",
+      "G02",
+      "W04",
+      "G06",
+      "G05"
+     ],
+     "returned_chunk_ids": [
+      "G14-c001",
+      "G02-c005",
+      "W04-c016",
+      "G06-c001",
+      "G05-c005"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0276,
+      0.0263,
+      0.0263,
+      0.0258
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E15",
+     "question": "《桃花源记》中描写桃花林“芳草鲜美”之后的四字句是什么？",
+     "expected_docs": [
+      "G15"
+     ],
+     "returned_docs": [
+      "G15",
+      "W14",
+      "W14",
+      "G08",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "G15-c001",
+      "W14-c016",
+      "W14-c010",
+      "G08-c006",
+      "W18-c062"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0315,
+      0.0282,
+      0.027,
+      0.0269
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E16",
+     "question": "《前出师表》中，诸葛亮说“亲贤臣，远小人”是什么的原因？",
+     "expected_docs": [
+      "G16"
+     ],
+     "returned_docs": [
+      "G16",
+      "G16",
+      "W10",
+      "G03",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "G16-c001",
+      "G16-c002",
+      "W10-c029",
+      "G03-c006",
+      "W10-c035"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0323,
+      0.028,
+      0.0278,
+      0.0275
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E17",
+     "question": "《茶经·一之源》开篇第一句是什么？",
+     "expected_docs": [
+      "G17"
+     ],
+     "returned_docs": [
+      "G17",
+      "G01",
+      "G01",
+      "W04",
+      "G18"
+     ],
+     "returned_chunk_ids": [
+      "G17-c001",
+      "G01-c002",
+      "G01-c001",
+      "W04-c014",
+      "G18-c008"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0298,
+      0.0291,
+      0.0286,
+      0.0276
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E18",
+     "question": "《黄帝内经·上古天真论》说女子“二七”时什么至，任脉通？",
+     "expected_docs": [
+      "G18"
+     ],
+     "returned_docs": [
+      "G18",
+      "G18",
+      "G18",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "G18-c001",
+      "G18-c002",
+      "G18-c003",
+      "W25-c001",
+      "W25-c002"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0323,
+      0.0308,
+      0.0306,
+      0.0294
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E19",
+     "question": "《天工开物·自序》说把卷分前后，取的是什么之义？",
+     "expected_docs": [
+      "G19"
+     ],
+     "returned_docs": [
+      "G19",
+      "G19",
+      "W20",
+      "W20",
+      "W20"
+     ],
+     "returned_chunk_ids": [
+      "G19-c001",
+      "G19-c002",
+      "W20-c004",
+      "W20-c003",
+      "W20-c001"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0318,
+      0.0317,
+      0.0315,
+      0.031
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E20",
+     "question": "《千字文》的开头两句是什么？",
+     "expected_docs": [
+      "G20"
+     ],
+     "returned_docs": [
+      "G20",
+      "G20",
+      "G20",
+      "W26",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "G20-c003",
+      "G20-c001",
+      "G20-c002",
+      "W26-c002",
+      "W14-c016"
+     ],
+     "top_scores": [
+      0.0328,
+      0.032,
+      0.032,
+      0.0293,
+      0.0284
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E21",
+     "question": "《孟子》一书的学说出发点是什么？",
+     "expected_docs": [
+      "W03"
+     ],
+     "returned_docs": [
+      "W03",
+      "W03",
+      "W03",
+      "W03",
+      "W03"
+     ],
+     "returned_chunk_ids": [
+      "W03-c004",
+      "W03-c005",
+      "W03-c002",
+      "W03-c001",
+      "W03-c006"
+     ],
+     "top_scores": [
+      0.0328,
+      0.032,
+      0.0315,
+      0.0312,
+      0.031
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E22",
+     "question": "《庄子》一书分为哪三部分？",
+     "expected_docs": [
+      "W04"
+     ],
+     "returned_docs": [
+      "W04",
+      "W04",
+      "W04",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "W04-c001",
+      "W04-c007",
+      "W04-c017",
+      "W04-c006",
+      "W04-c012"
+     ],
+     "top_scores": [
+      0.032,
+      0.032,
+      0.0318,
+      0.0292,
+      0.0288
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E23",
+     "question": "《韩非子》是哪一学派的集大成之作？",
+     "expected_docs": [
+      "W05"
+     ],
+     "returned_docs": [
+      "W05",
+      "W05",
+      "W05",
+      "W05",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "W05-c001",
+      "W05-c019",
+      "W05-c006",
+      "W05-c002",
+      "W05-c018"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0318,
+      0.031,
+      0.0306,
+      0.0305
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E24",
+     "question": "《孙子兵法》全书共有多少篇？",
+     "expected_docs": [
+      "W06"
+     ],
+     "returned_docs": [
+      "W06",
+      "W06",
+      "W06",
+      "W06",
+      "W06"
+     ],
+     "returned_chunk_ids": [
+      "W06-c006",
+      "W06-c001",
+      "W06-c013",
+      "W06-c012",
+      "W06-c010"
+     ],
+     "top_scores": [
+      0.032,
+      0.0315,
+      0.0311,
+      0.0308,
+      0.0308
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E25",
+     "question": "汉武帝尊《周易》《尚书》《诗经》《仪礼》《春秋》为什么？",
+     "expected_docs": [
+      "W07"
+     ],
+     "returned_docs": [
+      "W07",
+      "W07",
+      "W07",
+      "W14",
+      "W07"
+     ],
+     "returned_chunk_ids": [
+      "W07-c008",
+      "W07-c007",
+      "W07-c004",
+      "W14-c002",
+      "W07-c006"
+     ],
+     "top_scores": [
+      0.0308,
+      0.0302,
+      0.0297,
+      0.0296,
+      0.0293
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E26",
+     "question": "《山海经》旧题是谁所著？",
+     "expected_docs": [
+      "W12"
+     ],
+     "returned_docs": [
+      "W12",
+      "W12",
+      "W12",
+      "W12",
+      "W12"
+     ],
+     "returned_chunk_ids": [
+      "W12-c001",
+      "W12-c004",
+      "W12-c022",
+      "W12-c010",
+      "W12-c007"
+     ],
+     "top_scores": [
+      0.0318,
+      0.0315,
+      0.0311,
+      0.0305,
+      0.0302
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E27",
+     "question": "《徐霞客游记》今传本共多少卷？",
+     "expected_docs": [
+      "W13"
+     ],
+     "returned_docs": [
+      "W13",
+      "W13",
+      "W13",
+      "W13",
+      "W13"
+     ],
+     "returned_chunk_ids": [
+      "W13-c001",
+      "W13-c004",
+      "W13-c003",
+      "W13-c002",
+      "W13-c006"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0323,
+      0.032,
+      0.031,
+      0.031
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E28",
+     "question": "《诗经》收录了多少篇诗歌？",
+     "expected_docs": [
+      "W14"
+     ],
+     "returned_docs": [
+      "W14",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W14-c001",
+      "W14-c003",
+      "W14-c012",
+      "W14-c006",
+      "W14-c011"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0308,
+      0.0306,
+      0.0305,
+      0.0299
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E29",
+     "question": "西汉时，是谁把屈原、宋玉等人的作品编辑成集并命名为《楚辞》？",
+     "expected_docs": [
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W15",
+      "W15",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W15-c001",
+      "W15-c002",
+      "W15-c003",
+      "W14-c007",
+      "W14-c002"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0323,
+      0.0315,
+      0.028,
+      0.0276
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E30",
+     "question": "《文心雕龙》的作者是谁？",
+     "expected_docs": [
+      "W16"
+     ],
+     "returned_docs": [
+      "W16",
+      "W16",
+      "W16",
+      "W16",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W16-c001",
+      "W16-c002",
+      "W16-c004",
+      "W16-c003",
+      "W18-c059"
+     ],
+     "top_scores": [
+      0.0328,
+      0.032,
+      0.0318,
+      0.0315,
+      0.027
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E31",
+     "question": "《齐民要术》的作者是谁？",
+     "expected_docs": [
+      "W22"
+     ],
+     "returned_docs": [
+      "W22",
+      "W22",
+      "W22",
+      "W22",
+      "W22"
+     ],
+     "returned_chunk_ids": [
+      "W22-c001",
+      "W22-c005",
+      "W22-c002",
+      "W22-c003",
+      "W22-c004"
+     ],
+     "top_scores": [
+      0.0323,
+      0.032,
+      0.032,
+      0.0315,
+      0.031
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E32",
+     "question": "《黄帝内经》包括哪两部分？",
+     "expected_docs": [
+      "W25"
+     ],
+     "returned_docs": [
+      "W25",
+      "W25",
+      "W25",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "W25-c001",
+      "W25-c012",
+      "W25-c002",
+      "W25-c006",
+      "W25-c010"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0313,
+      0.0311,
+      0.0304,
+      0.0302
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E33",
+     "question": "《说文解字》按多少个部首编排？正文收字多少？",
+     "expected_docs": [
+      "W26"
+     ],
+     "returned_docs": [
+      "W26",
+      "W26",
+      "W26",
+      "W26",
+      "W26"
+     ],
+     "returned_chunk_ids": [
+      "W26-c004",
+      "W26-c001",
+      "W26-c011",
+      "W26-c009",
+      "W26-c002"
+     ],
+     "top_scores": [
+      0.0328,
+      0.032,
+      0.032,
+      0.0305,
+      0.0303
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E34",
+     "question": "《四库全书》按哪四部分类？",
+     "expected_docs": [
+      "W28"
+     ],
+     "returned_docs": [
+      "W28",
+      "W28",
+      "W28",
+      "W28",
+      "W28"
+     ],
+     "returned_chunk_ids": [
+      "W28-c001",
+      "W28-c045",
+      "W28-c003",
+      "W28-c018",
+      "W28-c002"
+     ],
+     "top_scores": [
+      0.0328,
+      0.0308,
+      0.0304,
+      0.0299,
+      0.0291
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E35",
+     "question": "《天工开物》《梦溪笔谈》《本草纲目》的作者分别是谁？",
+     "expected_docs": [
+      "W20",
+      "W21",
+      "W24"
+     ],
+     "returned_docs": [
+      "W24",
+      "W20",
+      "W21",
+      "W21",
+      "W24"
+     ],
+     "returned_chunk_ids": [
+      "W24-c005",
+      "W20-c004",
+      "W21-c002",
+      "W21-c001",
+      "W24-c001"
+     ],
+     "top_scores": [
+      0.0315,
+      0.0313,
+      0.0306,
+      0.0303,
+      0.03
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E36",
+     "question": "《史记》和《汉书》同属哪一种史书体例？它们的作者分别是谁？",
+     "expected_docs": [
+      "W08",
+      "W09"
+     ],
+     "returned_docs": [
+      "W08",
+      "W09",
+      "W09",
+      "W09",
+      "W08"
+     ],
+     "returned_chunk_ids": [
+      "W08-c001",
+      "W09-c003",
+      "W09-c001",
+      "W09-c004",
+      "W08-c012"
+     ],
+     "top_scores": [
+      0.032,
+      0.0318,
+      0.0317,
+      0.028,
+      0.0279
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E37",
+     "question": "《左传》和《资治通鉴》都属于哪一种体裁的史书？",
+     "expected_docs": [
+      "W11",
+      "W10"
+     ],
+     "returned_docs": [
+      "W11",
+      "W10",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W11-c004",
+      "W10-c002",
+      "W10-c019",
+      "W10-c008",
+      "W10-c020"
+     ],
+     "top_scores": [
+      0.0309,
+      0.0303,
+      0.0299,
+      0.0298,
+      0.0286
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E38",
+     "question": "《论语》和《老子》分别属于哪一学派的经典？",
+     "expected_docs": [
+      "W01",
+      "W02"
+     ],
+     "returned_docs": [
+      "W01",
+      "W02",
+      "W02",
+      "W02",
+      "W02"
+     ],
+     "returned_chunk_ids": [
+      "W01-c001",
+      "W02-c001",
+      "W02-c027",
+      "W02-c019",
+      "W02-c026"
+     ],
+     "top_scores": [
+      0.0318,
+      0.0313,
+      0.0301,
+      0.0288,
+      0.0288
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E39",
+     "question": "《世说新语》《聊斋志异》《红楼梦》分别属于什么类型的小说？",
+     "expected_docs": [
+      "W17",
+      "W19",
+      "W18"
+     ],
+     "returned_docs": [
+      "W19",
+      "W19",
+      "W19",
+      "W17",
+      "W19"
+     ],
+     "returned_chunk_ids": [
+      "W19-c019",
+      "W19-c016",
+      "W19-c020",
+      "W17-c002",
+      "W19-c003"
+     ],
+     "top_scores": [
+      0.0304,
+      0.0303,
+      0.0299,
+      0.0296,
+      0.0286
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 0.6666666666666666,
+     "first_rank": 1
+    },
+    {
+     "id": "E40",
+     "question": "《资治通鉴》全书共多少卷？",
+     "expected_docs": [
+      "W10"
+     ],
+     "returned_docs": [
+      "W10",
+      "W10",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W10-c008",
+      "W10-c020",
+      "W10-c023",
+      "W10-c015",
+      "W10-c019"
+     ],
+     "top_scores": [
+      0.032,
+      0.032,
+      0.0303,
+      0.0298,
+      0.0296
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E41",
+     "question": "《红楼梦》的作者通常认为是谁？",
+     "expected_docs": [
+      "W18"
+     ],
+     "returned_docs": [
+      "W18",
+      "W18",
+      "W18",
+      "W18",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W18-c049",
+      "W18-c044",
+      "W18-c059",
+      "W18-c043",
+      "W18-c048"
+     ],
+     "top_scores": [
+      0.0325,
+      0.0315,
+      0.031,
+      0.0301,
+      0.0294
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E42",
+     "question": "《诗经》收录了屈原的《离骚》吗？",
+     "expected_docs": [
+      "W14",
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W15-c001",
+      "W14-c001",
+      "W14-c008",
+      "W14-c003",
+      "W14-c006"
+     ],
+     "top_scores": [
+      0.0325,
+      0.032,
+      0.0309,
+      0.0299,
+      0.0296
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    }
+   ]
+  },
+  "hybrid_rerank": {
+   "summary": {
+    "mode": "hybrid_rerank",
+    "label": "Hybrid RRF + bge-reranker",
+    "n": 42,
+    "k": 5,
+    "hit@1": 100.0,
+    "hit@3": 100.0,
+    "hit@5": 100.0,
+    "mrr@5": 1.0,
+    "doc_recall@5": 100.0,
+    "avg_latency_s": 1.637,
+    "p95_latency_s": 1.849,
+    "total_seconds": 68.8
+   },
+   "per_question": [
+    {
+     "id": "E01",
+     "question": "《论语·学而第一》中，“学而时习之”的下一句是什么？",
+     "expected_docs": [
+      "G01"
+     ],
+     "returned_docs": [
+      "G01",
+      "G01",
+      "W01",
+      "G12",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "G01-c001",
+      "G01-c002",
+      "W01-c003",
+      "G12-c002",
+      "W01-c005"
+     ],
+     "top_scores": [
+      6.0291,
+      3.4718,
+      2.969,
+      0.9556,
+      -0.8629
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E02",
+     "question": "《老子》（汇校版）第一章开头“道，可道也，非恒道也”之后，紧接着的一句是什么？",
+     "expected_docs": [
+      "G02"
+     ],
+     "returned_docs": [
+      "G02",
+      "W02",
+      "W02",
+      "G02",
+      "G02"
+     ],
+     "returned_chunk_ids": [
+      "G02-c001",
+      "W02-c011",
+      "W02-c023",
+      "G02-c005",
+      "G02-c010"
+     ],
+     "top_scores": [
+      5.9721,
+      1.6278,
+      1.4995,
+      1.4346,
+      1.1763
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E03",
+     "question": "《大学》开篇提出的“三纲领”是什么？",
+     "expected_docs": [
+      "G03"
+     ],
+     "returned_docs": [
+      "G03",
+      "W24",
+      "G03",
+      "G03",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "G03-c006",
+      "W24-c005",
+      "G03-c001",
+      "G03-c002",
+      "W05-c016"
+     ],
+     "top_scores": [
+      0.2262,
+      -0.1505,
+      -0.2733,
+      -0.8034,
+      -3.2325
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E04",
+     "question": "《中庸》说：“中也者，______也；和也者，______也。”请填空。",
+     "expected_docs": [
+      "G04"
+     ],
+     "returned_docs": [
+      "G04",
+      "G04",
+      "G04",
+      "G04",
+      "G04"
+     ],
+     "returned_chunk_ids": [
+      "G04-c001",
+      "G04-c005",
+      "G04-c002",
+      "G04-c012",
+      "G04-c006"
+     ],
+     "top_scores": [
+      4.944,
+      2.5608,
+      1.2447,
+      0.1722,
+      0.0793
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E05",
+     "question": "《逍遥游》开头“北冥有鱼，其名为鲲”之后，写鲲化成了什么？",
+     "expected_docs": [
+      "G05"
+     ],
+     "returned_docs": [
+      "G05",
+      "W04",
+      "G05",
+      "G05",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "G05-c001",
+      "W04-c004",
+      "G05-c002",
+      "G05-c004",
+      "W04-c003"
+     ],
+     "top_scores": [
+      3.5913,
+      2.3842,
+      -0.5311,
+      -2.2783,
+      -2.8854
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E06",
+     "question": "《孙子兵法·始计第一》中“经之以五事”的“五事”指哪五项？",
+     "expected_docs": [
+      "G06"
+     ],
+     "returned_docs": [
+      "G06",
+      "W06",
+      "W06",
+      "G06",
+      "G06"
+     ],
+     "returned_chunk_ids": [
+      "G06-c001",
+      "W06-c001",
+      "W06-c002",
+      "G06-c018",
+      "G06-c004"
+     ],
+     "top_scores": [
+      5.2737,
+      3.5668,
+      2.0102,
+      1.8536,
+      1.5268
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E07",
+     "question": "《诗经·关雎》开头两句是什么？",
+     "expected_docs": [
+      "G07"
+     ],
+     "returned_docs": [
+      "G07",
+      "W14",
+      "W14",
+      "G08",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "G07-c001",
+      "W14-c016",
+      "W14-c007",
+      "G08-c004",
+      "G08-c005"
+     ],
+     "top_scores": [
+      4.2046,
+      0.3477,
+      0.2631,
+      -1.0422,
+      -1.1099
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E08",
+     "question": "《离骚》开头“帝高阳之苗裔兮”的下一句是什么？",
+     "expected_docs": [
+      "G08"
+     ],
+     "returned_docs": [
+      "G08",
+      "G08",
+      "G08",
+      "G08",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "G08-c001",
+      "G08-c008",
+      "G08-c006",
+      "G08-c002",
+      "G08-c007"
+     ],
+     "top_scores": [
+      5.072,
+      2.6323,
+      2.4991,
+      2.2934,
+      1.9662
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E09",
+     "question": "《岳阳楼记》中表达先忧后乐思想的名句是什么？",
+     "expected_docs": [
+      "G09"
+     ],
+     "returned_docs": [
+      "G09",
+      "G08",
+      "W01",
+      "W18",
+      "G10"
+     ],
+     "returned_chunk_ids": [
+      "G09-c001",
+      "G08-c008",
+      "W01-c005",
+      "W18-c026",
+      "G10-c001"
+     ],
+     "top_scores": [
+      4.5283,
+      -1.5073,
+      -1.8352,
+      -2.162,
+      -2.6108
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E10",
+     "question": "《醉翁亭记》中“醉翁之意不在酒”的下一句是什么？",
+     "expected_docs": [
+      "G10"
+     ],
+     "returned_docs": [
+      "G10",
+      "G13",
+      "G11",
+      "G14",
+      "G05"
+     ],
+     "returned_chunk_ids": [
+      "G10-c001",
+      "G13-c002",
+      "G11-c002",
+      "G14-c001",
+      "G05-c003"
+     ],
+     "top_scores": [
+      5.3812,
+      -2.8303,
+      -3.0665,
+      -3.0825,
+      -3.3831
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E11",
+     "question": "《滕王阁序》中“落霞与孤鹜齐飞”的下一句是什么？",
+     "expected_docs": [
+      "G11"
+     ],
+     "returned_docs": [
+      "G11",
+      "G11",
+      "G11",
+      "W10",
+      "G08"
+     ],
+     "returned_chunk_ids": [
+      "G11-c001",
+      "G11-c003",
+      "G11-c002",
+      "W10-c027",
+      "G08-c008"
+     ],
+     "top_scores": [
+      4.667,
+      -0.0137,
+      -1.2268,
+      -3.1926,
+      -3.3836
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E12",
+     "question": "《师说》中“师者”的经典定义是什么？",
+     "expected_docs": [
+      "G12"
+     ],
+     "returned_docs": [
+      "G12",
+      "G12",
+      "W04",
+      "G02",
+      "W01"
+     ],
+     "returned_chunk_ids": [
+      "G12-c001",
+      "G12-c002",
+      "W04-c010",
+      "G02-c006",
+      "W01-c001"
+     ],
+     "top_scores": [
+      2.1438,
+      1.7403,
+      -1.0375,
+      -2.8263,
+      -4.2139
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E13",
+     "question": "《前赤壁赋》开篇“清风徐来”的下一句是什么？",
+     "expected_docs": [
+      "G13"
+     ],
+     "returned_docs": [
+      "G13",
+      "G13",
+      "W10",
+      "W10",
+      "G16"
+     ],
+     "returned_chunk_ids": [
+      "G13-c001",
+      "G13-c002",
+      "W10-c013",
+      "W10-c040",
+      "G16-c001"
+     ],
+     "top_scores": [
+      4.2247,
+      3.9574,
+      -0.5884,
+      -1.1579,
+      -1.4329
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E14",
+     "question": "《兰亭集序》中“死生亦大矣”的下一句是什么？",
+     "expected_docs": [
+      "G14"
+     ],
+     "returned_docs": [
+      "G14",
+      "G05",
+      "G06",
+      "G02",
+      "G02"
+     ],
+     "returned_chunk_ids": [
+      "G14-c001",
+      "G05-c005",
+      "G06-c001",
+      "G02-c005",
+      "G02-c015"
+     ],
+     "top_scores": [
+      5.379,
+      -1.3165,
+      -1.7484,
+      -1.7904,
+      -2.0044
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E15",
+     "question": "《桃花源记》中描写桃花林“芳草鲜美”之后的四字句是什么？",
+     "expected_docs": [
+      "G15"
+     ],
+     "returned_docs": [
+      "G15",
+      "G08",
+      "G08",
+      "W18",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "G15-c001",
+      "G08-c006",
+      "G08-c005",
+      "W18-c011",
+      "W14-c010"
+     ],
+     "top_scores": [
+      3.397,
+      -0.1758,
+      -1.2332,
+      -1.3653,
+      -3.1146
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E16",
+     "question": "《前出师表》中，诸葛亮说“亲贤臣，远小人”是什么的原因？",
+     "expected_docs": [
+      "G16"
+     ],
+     "returned_docs": [
+      "G16",
+      "G16",
+      "G04",
+      "G03",
+      "G03"
+     ],
+     "returned_chunk_ids": [
+      "G16-c001",
+      "G16-c002",
+      "G04-c003",
+      "G03-c006",
+      "G03-c005"
+     ],
+     "top_scores": [
+      4.7623,
+      0.3151,
+      -0.6649,
+      -0.9116,
+      -1.3623
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E17",
+     "question": "《茶经·一之源》开篇第一句是什么？",
+     "expected_docs": [
+      "G17"
+     ],
+     "returned_docs": [
+      "G17",
+      "G01",
+      "G01",
+      "G18",
+      "G18"
+     ],
+     "returned_chunk_ids": [
+      "G17-c001",
+      "G01-c001",
+      "G01-c002",
+      "G18-c005",
+      "G18-c003"
+     ],
+     "top_scores": [
+      3.4974,
+      0.7556,
+      0.1826,
+      -2.1582,
+      -2.2664
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E18",
+     "question": "《黄帝内经·上古天真论》说女子“二七”时什么至，任脉通？",
+     "expected_docs": [
+      "G18"
+     ],
+     "returned_docs": [
+      "G18",
+      "G18",
+      "G18",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "G18-c001",
+      "G18-c002",
+      "G18-c010",
+      "W25-c005",
+      "W25-c006"
+     ],
+     "top_scores": [
+      6.5022,
+      4.9448,
+      -0.3568,
+      -0.4323,
+      -0.5266
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E19",
+     "question": "《天工开物·自序》说把卷分前后，取的是什么之义？",
+     "expected_docs": [
+      "G19"
+     ],
+     "returned_docs": [
+      "G19",
+      "G19",
+      "W20",
+      "W20",
+      "W20"
+     ],
+     "returned_chunk_ids": [
+      "G19-c001",
+      "G19-c002",
+      "W20-c001",
+      "W20-c002",
+      "W20-c003"
+     ],
+     "top_scores": [
+      5.0704,
+      2.8383,
+      2.1273,
+      0.9296,
+      0.8236
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E20",
+     "question": "《千字文》的开头两句是什么？",
+     "expected_docs": [
+      "G20"
+     ],
+     "returned_docs": [
+      "G20",
+      "G20",
+      "G20",
+      "W26",
+      "W03"
+     ],
+     "returned_chunk_ids": [
+      "G20-c003",
+      "G20-c001",
+      "G20-c002",
+      "W26-c002",
+      "W03-c003"
+     ],
+     "top_scores": [
+      3.8328,
+      2.9516,
+      2.8934,
+      -2.2739,
+      -3.1155
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E21",
+     "question": "《孟子》一书的学说出发点是什么？",
+     "expected_docs": [
+      "W03"
+     ],
+     "returned_docs": [
+      "W03",
+      "W03",
+      "W03",
+      "W03",
+      "W03"
+     ],
+     "returned_chunk_ids": [
+      "W03-c004",
+      "W03-c005",
+      "W03-c001",
+      "W03-c002",
+      "W03-c006"
+     ],
+     "top_scores": [
+      6.5277,
+      2.1041,
+      2.0194,
+      1.5113,
+      1.0877
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E22",
+     "question": "《庄子》一书分为哪三部分？",
+     "expected_docs": [
+      "W04"
+     ],
+     "returned_docs": [
+      "W04",
+      "W04",
+      "W04",
+      "W04",
+      "W04"
+     ],
+     "returned_chunk_ids": [
+      "W04-c007",
+      "W04-c001",
+      "W04-c006",
+      "W04-c017",
+      "W04-c002"
+     ],
+     "top_scores": [
+      7.0733,
+      5.2422,
+      4.7137,
+      4.6567,
+      3.8347
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E23",
+     "question": "《韩非子》是哪一学派的集大成之作？",
+     "expected_docs": [
+      "W05"
+     ],
+     "returned_docs": [
+      "W05",
+      "W05",
+      "W05",
+      "W05",
+      "W05"
+     ],
+     "returned_chunk_ids": [
+      "W05-c001",
+      "W05-c018",
+      "W05-c006",
+      "W05-c002",
+      "W05-c003"
+     ],
+     "top_scores": [
+      6.0216,
+      2.7522,
+      2.0614,
+      1.9844,
+      1.9548
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E24",
+     "question": "《孙子兵法》全书共有多少篇？",
+     "expected_docs": [
+      "W06"
+     ],
+     "returned_docs": [
+      "W06",
+      "W06",
+      "W06",
+      "W06",
+      "W06"
+     ],
+     "returned_chunk_ids": [
+      "W06-c001",
+      "W06-c007",
+      "W06-c008",
+      "W06-c002",
+      "W06-c006"
+     ],
+     "top_scores": [
+      8.8051,
+      6.2554,
+      5.2654,
+      5.0786,
+      4.4973
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E25",
+     "question": "汉武帝尊《周易》《尚书》《诗经》《仪礼》《春秋》为什么？",
+     "expected_docs": [
+      "W07"
+     ],
+     "returned_docs": [
+      "W07",
+      "W07",
+      "W08",
+      "W07",
+      "W07"
+     ],
+     "returned_chunk_ids": [
+      "W07-c004",
+      "W07-c003",
+      "W08-c004",
+      "W07-c006",
+      "W07-c008"
+     ],
+     "top_scores": [
+      6.4802,
+      5.7455,
+      2.0998,
+      1.6948,
+      1.4624
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E26",
+     "question": "《山海经》旧题是谁所著？",
+     "expected_docs": [
+      "W12"
+     ],
+     "returned_docs": [
+      "W12",
+      "W12",
+      "W12",
+      "W12",
+      "W12"
+     ],
+     "returned_chunk_ids": [
+      "W12-c001",
+      "W12-c002",
+      "W12-c007",
+      "W12-c004",
+      "W12-c022"
+     ],
+     "top_scores": [
+      6.2197,
+      2.9104,
+      2.4108,
+      2.19,
+      2.1864
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E27",
+     "question": "《徐霞客游记》今传本共多少卷？",
+     "expected_docs": [
+      "W13"
+     ],
+     "returned_docs": [
+      "W13",
+      "W13",
+      "W13",
+      "W13",
+      "W13"
+     ],
+     "returned_chunk_ids": [
+      "W13-c001",
+      "W13-c006",
+      "W13-c004",
+      "W13-c005",
+      "W13-c002"
+     ],
+     "top_scores": [
+      7.2157,
+      4.416,
+      2.7092,
+      2.5522,
+      1.9628
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E28",
+     "question": "《诗经》收录了多少篇诗歌？",
+     "expected_docs": [
+      "W14"
+     ],
+     "returned_docs": [
+      "W14",
+      "W14",
+      "W14",
+      "W14",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W14-c001",
+      "W14-c011",
+      "W14-c003",
+      "W14-c012",
+      "W14-c006"
+     ],
+     "top_scores": [
+      7.9255,
+      3.7343,
+      3.132,
+      2.9844,
+      2.9163
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E29",
+     "question": "西汉时，是谁把屈原、宋玉等人的作品编辑成集并命名为《楚辞》？",
+     "expected_docs": [
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W15",
+      "W08",
+      "W15",
+      "W03"
+     ],
+     "returned_chunk_ids": [
+      "W15-c001",
+      "W15-c002",
+      "W08-c014",
+      "W15-c003",
+      "W03-c002"
+     ],
+     "top_scores": [
+      8.2881,
+      4.322,
+      0.4445,
+      0.2447,
+      0.1055
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E30",
+     "question": "《文心雕龙》的作者是谁？",
+     "expected_docs": [
+      "W16"
+     ],
+     "returned_docs": [
+      "W16",
+      "W16",
+      "W16",
+      "W16",
+      "W14"
+     ],
+     "returned_chunk_ids": [
+      "W16-c001",
+      "W16-c002",
+      "W16-c004",
+      "W16-c003",
+      "W14-c011"
+     ],
+     "top_scores": [
+      6.8356,
+      4.5695,
+      4.0011,
+      3.8967,
+      1.9836
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E31",
+     "question": "《齐民要术》的作者是谁？",
+     "expected_docs": [
+      "W22"
+     ],
+     "returned_docs": [
+      "W22",
+      "W22",
+      "W22",
+      "W22",
+      "W22"
+     ],
+     "returned_chunk_ids": [
+      "W22-c001",
+      "W22-c003",
+      "W22-c002",
+      "W22-c005",
+      "W22-c004"
+     ],
+     "top_scores": [
+      8.4321,
+      5.6329,
+      5.1956,
+      3.5484,
+      2.4842
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E32",
+     "question": "《黄帝内经》包括哪两部分？",
+     "expected_docs": [
+      "W25"
+     ],
+     "returned_docs": [
+      "W25",
+      "W25",
+      "G18",
+      "W25",
+      "W25"
+     ],
+     "returned_chunk_ids": [
+      "W25-c001",
+      "W25-c012",
+      "G18-c010",
+      "W25-c004",
+      "W25-c002"
+     ],
+     "top_scores": [
+      7.4952,
+      3.5266,
+      2.6303,
+      2.3874,
+      2.1658
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E33",
+     "question": "《说文解字》按多少个部首编排？正文收字多少？",
+     "expected_docs": [
+      "W26"
+     ],
+     "returned_docs": [
+      "W26",
+      "W26",
+      "W26",
+      "W26",
+      "W26"
+     ],
+     "returned_chunk_ids": [
+      "W26-c001",
+      "W26-c004",
+      "W26-c002",
+      "W26-c005",
+      "W26-c011"
+     ],
+     "top_scores": [
+      8.1165,
+      6.9195,
+      4.1853,
+      3.8207,
+      3.6949
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E34",
+     "question": "《四库全书》按哪四部分类？",
+     "expected_docs": [
+      "W28"
+     ],
+     "returned_docs": [
+      "W28",
+      "W28",
+      "W28",
+      "W28",
+      "W28"
+     ],
+     "returned_chunk_ids": [
+      "W28-c001",
+      "W28-c026",
+      "W28-c002",
+      "W28-c025",
+      "W28-c029"
+     ],
+     "top_scores": [
+      6.3476,
+      6.2772,
+      4.0564,
+      3.9749,
+      3.7664
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E35",
+     "question": "《天工开物》《梦溪笔谈》《本草纲目》的作者分别是谁？",
+     "expected_docs": [
+      "W20",
+      "W21",
+      "W24"
+     ],
+     "returned_docs": [
+      "W20",
+      "W21",
+      "W24",
+      "W21",
+      "W21"
+     ],
+     "returned_chunk_ids": [
+      "W20-c001",
+      "W21-c003",
+      "W24-c001",
+      "W21-c002",
+      "W21-c001"
+     ],
+     "top_scores": [
+      5.9111,
+      4.8779,
+      4.6863,
+      4.3488,
+      3.233
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E36",
+     "question": "《史记》和《汉书》同属哪一种史书体例？它们的作者分别是谁？",
+     "expected_docs": [
+      "W08",
+      "W09"
+     ],
+     "returned_docs": [
+      "W09",
+      "W09",
+      "W08",
+      "W09",
+      "W09"
+     ],
+     "returned_chunk_ids": [
+      "W09-c003",
+      "W09-c001",
+      "W08-c001",
+      "W09-c009",
+      "W09-c008"
+     ],
+     "top_scores": [
+      4.166,
+      3.7862,
+      3.4226,
+      3.2568,
+      2.6846
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E37",
+     "question": "《左传》和《资治通鉴》都属于哪一种体裁的史书？",
+     "expected_docs": [
+      "W11",
+      "W10"
+     ],
+     "returned_docs": [
+      "W10",
+      "W11",
+      "W10",
+      "W11",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W10-c001",
+      "W11-c001",
+      "W10-c007",
+      "W11-c007",
+      "W10-c005"
+     ],
+     "top_scores": [
+      5.1036,
+      4.2919,
+      3.6744,
+      3.6166,
+      3.5952
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E38",
+     "question": "《论语》和《老子》分别属于哪一学派的经典？",
+     "expected_docs": [
+      "W01",
+      "W02"
+     ],
+     "returned_docs": [
+      "W02",
+      "W01",
+      "W02",
+      "W01",
+      "W02"
+     ],
+     "returned_chunk_ids": [
+      "W02-c001",
+      "W01-c001",
+      "W02-c003",
+      "W01-c002",
+      "W02-c008"
+     ],
+     "top_scores": [
+      2.5834,
+      2.0294,
+      1.4571,
+      1.1266,
+      0.9885
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E39",
+     "question": "《世说新语》《聊斋志异》《红楼梦》分别属于什么类型的小说？",
+     "expected_docs": [
+      "W17",
+      "W19",
+      "W18"
+     ],
+     "returned_docs": [
+      "W17",
+      "W17",
+      "W19",
+      "W17",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W17-c001",
+      "W17-c003",
+      "W19-c001",
+      "W17-c004",
+      "W18-c033"
+     ],
+     "top_scores": [
+      7.1733,
+      3.9687,
+      3.6776,
+      3.5805,
+      3.2427
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E40",
+     "question": "《资治通鉴》全书共多少卷？",
+     "expected_docs": [
+      "W10"
+     ],
+     "returned_docs": [
+      "W10",
+      "W10",
+      "W10",
+      "W10",
+      "W10"
+     ],
+     "returned_chunk_ids": [
+      "W10-c001",
+      "W10-c008",
+      "W10-c005",
+      "W10-c002",
+      "W10-c011"
+     ],
+     "top_scores": [
+      8.4292,
+      7.5904,
+      6.458,
+      6.169,
+      6.0785
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E41",
+     "question": "《红楼梦》的作者通常认为是谁？",
+     "expected_docs": [
+      "W18"
+     ],
+     "returned_docs": [
+      "W18",
+      "W18",
+      "W18",
+      "W18",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W18-c047",
+      "W18-c001",
+      "W18-c044",
+      "W18-c045",
+      "W18-c049"
+     ],
+     "top_scores": [
+      2.7245,
+      2.6404,
+      2.6359,
+      2.5154,
+      2.3376
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    },
+    {
+     "id": "E42",
+     "question": "《诗经》收录了屈原的《离骚》吗？",
+     "expected_docs": [
+      "W14",
+      "W15"
+     ],
+     "returned_docs": [
+      "W15",
+      "W14",
+      "W15",
+      "W08",
+      "W18"
+     ],
+     "returned_chunk_ids": [
+      "W15-c002",
+      "W14-c008",
+      "W15-c001",
+      "W08-c014",
+      "W18-c053"
+     ],
+     "top_scores": [
+      3.6238,
+      3.368,
+      2.698,
+      2.5782,
+      2.3489
+     ],
+     "hit@1": 1,
+     "hit@3": 1,
+     "hit@5": 1,
+     "mrr@5": 1.0,
+     "doc_recall@5": 1.0,
+     "first_rank": 1
+    }
+   ]
+  }
+ }
+}
