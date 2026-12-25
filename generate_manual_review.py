@@ -127,9 +127,11 @@ def read_existing_reviews(path: Path) -> dict:
         return {}
 
 
-def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path):
+def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path,
+                   preserve_reviews: bool = True):
     """生成人工评审 Excel：主表用于判定，第二张表保留模型实际看到的上下文。"""
-    preserved = read_existing_reviews(out_path)
+    # 正常刷新表时保留已填的人工栏；--refresh 表示答案已重新生成，不再沿用旧判定。
+    preserved = read_existing_reviews(out_path) if preserve_reviews else {}
     wb = Workbook()
     ws = wb.active
     ws.title = "评审表"
@@ -250,10 +252,15 @@ def main():
     qa = load_qa()
     if args.limit:
         qa = qa[:args.limit]
+        # 调试模式不要覆盖正式的 50 题评审表；除非用户显式传了 --out。
+        if args.out == DEFAULT_XLSX:
+            args.out = config.RESULTS_DIR / f"manual_review_{args.limit}.xlsx"
+        if args.refresh and args.answers == DEFAULT_ANSWERS:
+            raise SystemExit("--limit + --refresh 会覆盖完整答案文件；请改用 --answers 指向调试文件")
     records_by_id = ensure_answers(args, qa, args.answers)
     records = [records_by_id[q["id"]] for q in qa]
     chunks = {c["chunk_id"]: c for c in load_chunks()}
-    build_workbook(records, chunks, args.out)
+    build_workbook(records, chunks, args.out, preserve_reviews=not args.refresh)
     print(f"saved {args.out}")
     print(f"rows: {len(records)}; 人工填写列：人工判断 / 引用是否支持 / 备注")
 
