@@ -19,5 +19,5 @@ EMBED_MODEL_DIR = MODELS_DIR / "bge-small-zh-v1.5"
 RERANK_MODEL_NAME = "BAAI/bge-reranker-base"
 RERANK_MODEL_DIR = MODELS_DIR / "bge-reranker-base"
 LLM_GGUF_DIR = MODELS_DIR / "Qwen2.5-7B-Instruct-GGUF"
-# 评测输出目录（answers_*.jsonl、answer_eval_*.json/csv）。
+# 输出目录：逐题答案 answers_gpu_50.jsonl 与人工评审表 manual_review_50.xlsx。
 RESULTS_DIR = ROOT / "eval" / "results"

@@ -1,0 +1,237 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""批量生成 50 条评测题的答案，并导出人工评审表（不做自动判分）。
+
+用法：
+    python generate_manual_review.py                 # 复用已有答案，缺失的题才调用模型
+    python generate_manual_review.py --refresh       # 重新生成全部答案
+    python generate_manual_review.py --limit 3       # 只处理前 3 条（调试）
+
+输出的 Excel 中有两处需要人工填写：
+    - 人工判断：正确 / 部分正确 / 错误 / 合理拒答
+    - 引用是否支持：是 / 部分 / 否 / 无引用
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.worksheet.datavalidation import DataValidation
+
+from rag import config
+from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator, answer_question
+from rag.retrieval import RetrievalEngine, load_chunks, load_qa
+
+DEFAULT_ANSWERS = config.RESULTS_DIR / "answers_gpu_50.jsonl"
+DEFAULT_XLSX = config.RESULTS_DIR / "manual_review_50.xlsx"
+
+HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
+MANUAL_FILL = PatternFill("solid", fgColor="FFF2CC")
+HEADER_FONT = Font(color="FFFFFF", bold=True)
+WRAP = Alignment(wrap_text=True, vertical="top")
+
+
+def read_existing(path: Path) -> dict:
+    """读取上次生成的结果；同一题号只保留最后一条记录。"""
+    records = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rec = json.loads(line)
+                records[rec["id"]] = rec
+    return records
+
+
+def ensure_answers(args, qa: list[dict], answers_path: Path) -> dict:
+    """如果答案文件里缺少某些题，就调用当前问答链路补齐；已有结果直接复用。"""
+    records = {} if args.refresh else read_existing(answers_path)
+    missing = [q for q in qa if q["id"] not in records]
+
+    if missing:
+        engine = RetrievalEngine(threads=8, load_reranker=True)
+        if args.llm == "llama":
+            gen = LlamaCppGenerator()
+        else:
+            gen = OpenAICompatibleGenerator()
+
+        if args.refresh and answers_path.exists():
+            answers_path.unlink()
+        answers_path.parent.mkdir(parents=True, exist_ok=True)
+        with answers_path.open("a", encoding="utf-8") as f:
+            for i, item in enumerate(qa, 1):
+                if item["id"] in records:
+                    continue
+                k = args.top_k
+                # 多个《书名》通常意味着跨文档题：自动多取两块上下文。
+                if args.adaptive_topk and len(set(re.findall(r"《[^》]{1,24}》", item["question"]))) >= 2:
+                    k = min(5, args.top_k + 2)
+                t = time.time()
+                res = answer_question(item["question"], engine, gen, top_k=k,
+                                      max_new_tokens=args.max_new_tokens)
+                rec = dict(item)
+                rec["run"] = res
+                rec["run"]["wall_s"] = round(time.time() - t, 1)
+                rec["run"]["top_k_used"] = k
+                records[item["id"]] = rec
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                f.flush()
+                print(f"[{i}/{len(qa)}] {item['id']} {res['elapsed_s']}s | {res['answer'][:100]!r}",
+                      flush=True)
+
+    return records
+
+
+def cited_source_text(rec: dict) -> str:
+    """把答案中的 [n] 展开成“标题 + chunk_id + URL”，方便人工核对引用。"""
+    run = rec["run"]
+    numbers = run.get("citations", [])
+    if not numbers:
+        return "（无引用）"
+    source_by_n = {s["n"]: s for s in run.get("sources", [])}
+    lines = []
+    for n in numbers:
+        s = source_by_n.get(n)
+        if s:
+            lines.append(f"[{n}] {s['title']} | {s['chunk_id']}\n{s.get('url', '')}")
+        else:
+            lines.append(f"[{n}] 无效编号")
+    return "\n".join(lines)
+
+
+def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path):
+    """生成人工评审 Excel：主表用于判定，第二张表保留模型实际看到的上下文。"""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "评审表"
+
+    headers = ["题号", "题型", "难度", "是否可答", "问题", "参考答案", "模型回答",
+               "引用编号", "引用来源", "参考证据摘录", "题目说明",
+               "人工判断", "引用是否支持", "备注"]
+    widths = [8, 10, 8, 8, 32, 32, 50, 12, 48, 40, 28, 14, 14, 24]
+
+    for col, (header, width) in enumerate(zip(headers, widths), 1):
+        cell = ws.cell(row=1, column=col, value=header)
+        cell.fill = HEADER_FILL
+        cell.font = HEADER_FONT
+        cell.alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+        ws.column_dimensions[cell.column_letter].width = width
+
+    for row_i, rec in enumerate(records, 2):
+        run = rec["run"]
+        citations = " ".join(f"[{n}]" for n in run.get("citations", [])) or "（无）"
+        values = [
+            rec["id"], rec["question_type"], rec["difficulty"],
+            "是" if rec.get("answerable", True) else "否",
+            rec["question"], rec.get("reference_answer", ""), run.get("answer", ""),
+            citations, cited_source_text(rec),
+            "\n".join(rec.get("evidence_quotes", [])),
+            rec.get("notes", ""),
+            "", "", "",
+        ]
+        for col, value in enumerate(values, 1):
+            cell = ws.cell(row=row_i, column=col, value=value)
+            cell.alignment = WRAP
+            if col >= 12:  # 人工填写区域用浅黄色标出
+                cell.fill = MANUAL_FILL
+        ws.row_dimensions[row_i].height = 52
+
+    # 给人工判断列加下拉选项，避免填写时格式不统一。
+    dv_verdict = DataValidation(type="list", formula1='"正确,部分正确,错误,合理拒答"',
+                                allow_blank=True)
+    dv_support = DataValidation(type="list", formula1='"是,部分,否,无引用"',
+                                allow_blank=True)
+    ws.add_data_validation(dv_verdict)
+    ws.add_data_validation(dv_support)
+    dv_verdict.add(f"L2:L{max(2, len(records) + 1)}")
+    dv_support.add(f"M2:M{max(2, len(records) + 1)}")
+
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = f"A1:N{max(2, len(records) + 1)}"
+
+    # 第二张表：把模型检索到的完整上下文摊开，便于检查“答案有没有原文依据”。
+    ws2 = wb.create_sheet("检索上下文")
+    h2 = ["题号", "上下文编号", "文档ID", "标题", "chunk_id", "重排分数", "是否被引用", "URL", "正文"]
+    w2 = [8, 10, 8, 20, 14, 11, 11, 40, 90]
+    for col, (header, width) in enumerate(zip(h2, w2), 1):
+        cell = ws2.cell(row=1, column=col, value=header)
+        cell.fill = HEADER_FILL
+        cell.font = HEADER_FONT
+        cell.alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+        ws2.column_dimensions[cell.column_letter].width = width
+
+    row_i = 2
+    for rec in records:
+        cited = set(rec["run"].get("citations", []))
+        for item in rec["run"].get("retrieved", []):
+            chunk = chunk_by_id.get(item["chunk_id"], {})
+            values = [rec["id"], item["n"], item["doc_id"], item["title"], item["chunk_id"],
+                      item.get("score"), "是" if item["n"] in cited else "否",
+                      chunk.get("url", ""), chunk.get("text", item.get("snippet", ""))]
+            for col, value in enumerate(values, 1):
+                ws2.cell(row=row_i, column=col, value=value).alignment = WRAP
+            row_i += 1
+    ws2.freeze_panes = "A2"
+    ws2.auto_filter.ref = f"A1:I{max(2, row_i - 1)}"
+
+    # 第三张表：写清楚这张表怎么填，避免把“模型回答”误当成已自动判定的结果。
+    guide = wb.create_sheet("填写说明")
+    guide.column_dimensions["A"].width = 120
+    guide_rows = [
+        ["人工评审说明"],
+        ["本表只保存模型生成的答案，不进行自动判分；正确与否由你人工填写。"],
+        [""],
+        ["1. 在“评审表”逐行查看问题、参考答案、模型回答和引用来源。"],
+        ["2. “参考证据摘录”/“检索上下文”可用来确认答案是否有资料依据。"],
+        ["3. “人工判断”可选：正确 / 部分正确 / 错误 / 合理拒答。"],
+        ["4. “引用是否支持”可选：是 / 部分 / 否 / 无引用。"],
+        ["5. 无答案题（是否可答=否）如果只说资料中没有相关信息且不给引用，可填“合理拒答”。"],
+        ["6. “备注”可写失败原因、值得注意的问题等。"],
+        [""],
+        ["提示：带颜色（浅黄）的最后三列是留给人工填写的空白栏；不要把它们留给脚本自动填。"],
+    ]
+    for r, (line,) in enumerate(guide_rows, 1):
+        guide.cell(row=r, column=1, value=line)
+        if r == 1:
+            guide.cell(row=r, column=1).font = Font(bold=True, size=14)
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out_path)
+
+
+def main():
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
+    ap = argparse.ArgumentParser(description="生成50题答案并导出人工评审 Excel（不做自动判分）")
+    ap.add_argument("--llm", choices=["llama", "api"], default="llama")
+    ap.add_argument("--top-k", type=int, default=3, help="基础上下文 chunk 数")
+    ap.add_argument("--adaptive-topk", action=argparse.BooleanOptionalAction, default=True,
+                    help="多个《书名》时自动追加到 Top5；用 --no-adaptive-topk 关闭")
+    ap.add_argument("--max-new-tokens", type=int, default=160)
+    ap.add_argument("--limit", type=int, default=0, help="只处理前 N 条（调试）")
+    ap.add_argument("--refresh", action="store_true", help="忽略已有答案，重新生成")
+    ap.add_argument("--answers", type=Path, default=DEFAULT_ANSWERS, help="逐题原始答案 JSONL")
+    ap.add_argument("--out", type=Path, default=DEFAULT_XLSX, help="人工评审 Excel 输出路径")
+    args = ap.parse_args()
+
+    qa = load_qa()
+    if args.limit:
+        qa = qa[:args.limit]
+    records_by_id = ensure_answers(args, qa, args.answers)
+    records = [records_by_id[q["id"]] for q in qa]
+    chunks = {c["chunk_id"]: c for c in load_chunks()}
+    build_workbook(records, chunks, args.out)
+    print(f"saved {args.out}")
+    print(f"rows: {len(records)}; 人工填写列：人工判断 / 引用是否支持 / 备注")
+
+
+if __name__ == "__main__":
+    main()

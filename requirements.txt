@@ -3,6 +3,7 @@ fastembed==0.10.0
 onnxruntime==1.32.0
 huggingface_hub==2.8.0
 zhconv==1.4.3
+openpyxl==3.1.5
 
 # 单独安装 GPU 版 llama-cpp-python（Windows + CUDA 12.5，见 README.md）：
 # python -m pip install llama-cpp-python==0.3.26 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu125
