@@ -15,6 +15,7 @@ import sys
 
 
 def make_generator(kind: str):
+    # 延迟导入生成后端：默认本地模型和可选的 API 后端互不依赖。
     from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator
     if kind == "llama":
         return LlamaCppGenerator()
@@ -39,11 +40,13 @@ def main():
     args = ap.parse_args()
     question = " ".join(args.question).strip()
 
+    # 检索器会加载 BM25 倒排索引、向量矩阵和 reranker；生成器加载 Qwen2.5-7B。
     from rag.retrieval import RetrievalEngine
     from rag.generation import answer_question
 
     engine = RetrievalEngine(threads=8, load_reranker=True)
     gen = make_generator(args.llm)
+    # answer_question 完成：检索 -> 编号上下文 -> 生成 -> 校验引用编号。
     res = answer_question(question, engine, gen, top_k=args.top_k, max_new_tokens=args.max_new_tokens)
     if args.json:
         print(json.dumps(res, ensure_ascii=False, indent=1))
@@ -52,10 +55,12 @@ def main():
     print("\n回答：" + res["answer"])
     if res["invalid_citations"]:
         print("⚠ 非法引用编号：", res["invalid_citations"])
+    # 拒答本身不需要引用；其他回答如果没有引用编号就提示格式可能不合格。
     if not res["has_citation"] and "没有相关信息" not in res["answer"]:
         print("⚠ 该回答没有 [编号] 引用")
     print("\n来源：")
     cited = set(res["citations"])
+    # 来源列表按上下文编号打印；被答案引用的来源标记“←被引用”。
     for s in res["sources"]:
         mark = "←被引用" if s["n"] in cited else ""
         print(f"  [{s['n']}] {s['title']} | {s['chunk_id']} {mark}")

@@ -18,15 +18,19 @@ def main():
     chunks = load_chunks()
     print(f"chunks: {len(chunks)}")
     embedder = ChineseEmbedder(threads=8)
+    # 把标题并进被编码的文本：chunk 正文里不一定重复出现书名，标题是重要检索信号。
     texts = [f"{c['title']}\n{c['text']}" for c in chunks]
     t0 = time.time()
     vecs = embedder.embed_documents(texts, batch_size=16)
     secs = round(time.time() - t0, 2)
+    # 统一做 L2 归一化，检索时可直接用矩阵内积代替 cos 计算。
     vecs = l2_normalize(vecs)
     norms = np.linalg.norm(vecs, axis=1)
+    # 保存前先确认行数、维度、归一化都正确，避免生成一个索引错位的文件。
     assert vecs.shape == (len(chunks), 512), vecs.shape
     assert np.allclose(norms, 1.0, atol=1e-4)
     np.save(config.EMBEDDINGS_PATH, vecs.astype(np.float32))
+    # 行号与 chunk_id 的对应关系必须一起保存；只保存向量矩阵是无法回查原文的。
     config.CHUNK_IDS_PATH.write_text(
         json.dumps([c["chunk_id"] for c in chunks], ensure_ascii=False, indent=1), encoding="utf-8"
     )

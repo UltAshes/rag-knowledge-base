@@ -23,15 +23,18 @@ from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator, answer_
 from rag.retrieval import RetrievalEngine, load_qa
 
 NORM_RE = re.compile(r"[\s，。！？；：,.!?;:\"“”‘’「」『』（）()《》〈〉—\-…、]")
+# 模型有时会换一种说法拒答；这里是识别拒答用的短语模式。
 REFUSAL_PATTERNS = ["资料中没有相关信息", "资料中没有找到", "没有相关信息", "没有提到", "未提及",
                     "没有记载", "无法回答", "无法确定", "不知道", "无相关信息", "没有提及"]
 
 
 def norm(s: str) -> str:
+    """繁转简、去掉常见标点和空白并转小写，用于宽松的字面匹配。"""
     return NORM_RE.sub("", convert(s or "", "zh-cn")).lower()
 
 
 def looks_refusal(ans: str) -> bool:
+    """判断答案是否在表达“资料里没找到/无法回答”。"""
     if any(p in ans for p in REFUSAL_PATTERNS):
         return True
     # 简短回答提到资料不足/没有
@@ -50,9 +53,10 @@ def score_one(item: dict, res: dict, chunk_by_id: dict) -> dict:
     out["returned_docs"] = docs
     if item.get("answerable", True):
         expected_docs = set(item["evidence_doc_ids"])
+        # 文档级命中：Top-k 中只要出现任一期望文档就为真；跨文档题还应看 doc_recall。
         out["docs_hit@5"] = bool(expected_docs.intersection(docs))
         out["docs_all_in_top5"] = expected_docs.issubset(set(docs))
-        # evidence quote in concatenated top-5 text
+        # 证据句是否出现在 Top-k 拼接文本里（ret 的长度可能是 3 或 5）。
         ctxt = "".join(chunk_by_id[r["chunk_id"]]["text"] for r in ret)
         cn = norm(ctxt)
         ev_hit = False
@@ -62,19 +66,22 @@ def score_one(item: dict, res: dict, chunk_by_id: dict) -> dict:
                     ev_hit = True
         out["evidence_in_context"] = ev_hit
         groups = item.get("grading_groups", [])
+        # 组与组是 AND，组内多个同义说法是 OR；所有组都命中才算关键词正确。
         matched = [any(norm(alt) in n for alt in g) for g in groups]
         out["correct_keywords"] = bool(groups) and all(matched)
         out["group_matches"] = [bool(x) for x in matched]
         out["false_refusal"] = looks_refusal(ans) and not out["correct_keywords"]
     else:
         out["refused"] = looks_refusal(ans)
-    # citation
+    # 引用合法：至少有一个引用，且所有编号都在本次上下文的编号范围内。
     cited = res.get("citations", [])
     out["has_citation"] = bool(res.get("has_citation"))
     out["invalid_citations"] = res.get("invalid_citations", [])
     out["citation_valid"] = bool(cited) and not out.get("invalid_citations")
     if item.get("answerable", True) and cited:
         valid_nums = [i for i in cited if 1 <= i <= len(ret)]
+        # 比“编号合法”更强一步：检查被引用 chunk 中是否出现答案关键词组。
+        # 这仍是关键词子串检查，并不是严格的语义蕴含判断。
         cited_text = "".join(chunk_by_id[ret[i - 1]["chunk_id"]]["text"] for i in valid_nums) if valid_nums else ""
         ctn = norm(cited_text)
         groups = item.get("grading_groups", [])
@@ -90,6 +97,7 @@ def score_one(item: dict, res: dict, chunk_by_id: dict) -> dict:
 
 
 def main():
+    # Windows 控制台默认编码不一定是 UTF-8；尽量切过去，保证中文日志正常显示。
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
@@ -113,6 +121,7 @@ def main():
     ans_path = config.RESULTS_DIR / f"answers_{args.label}.jsonl"
     done = {}
     if args.reuse_jsonl and ans_path.exists():
+        # 断点续跑：已有 id 的结果直接复用，不再调用模型。
         for line in ans_path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 x = json.loads(line); done[x["id"]] = x
@@ -130,6 +139,7 @@ def main():
                 outputs.append(done[item["id"]]); continue
             t = time.time()
             k = args.top_k
+            # 多个《书名》往往意味着跨文档/比较题：自动多给两块上下文。
             if args.adaptive_topk and len(set(re.findall(r"《[^》]{1,24}》", item["question"]))) >= 2:
                 k = min(5, args.top_k + 2)
             res = answer_question(item["question"], engine, gen, top_k=k,
@@ -141,7 +151,7 @@ def main():
             outputs.append(rec)
             fa.write(json.dumps(rec, ensure_ascii=False) + "\n"); fa.flush()
             print(f"[{i}/{len(qa)}] {item['id']} {rec['run']['elapsed_s']}s | {rec['run']['answer'][:100]!r}", flush=True)
-    # scoring
+    # 评分阶段；chunk_by_id 用于 evidence_quotes 和“引用是否覆盖关键词”检查。
     chunk_by_id = engine.chunk_by_id
     rows = []
     for rec in outputs:
@@ -173,6 +183,7 @@ def main():
         "p95_elapsed_s": round(sorted(r["elapsed_s"] for r in rows)[int(0.95 * (len(rows) - 1))], 2) if rows else None,
         "total_wall_s": round(time.time() - t0, 1),
     }
+    # JSON 保存完整结果；CSV 保留主要字段，便于人工或 Excel 查看失败题。
     out_json = config.RESULTS_DIR / f"answer_eval_{args.label}.json"
     out_json.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     with (config.RESULTS_DIR / f"answer_eval_{args.label}.csv").open("w", encoding="utf-8-sig", newline="") as f:

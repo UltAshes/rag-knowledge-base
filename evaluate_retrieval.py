@@ -23,6 +23,7 @@ K = 5
 
 
 def compute_metrics(results: list[dict], expected: set[str]) -> dict:
+    """计算单个问题的文档级指标：第一个命中期望文档的排名，以及各种 Hit@k。"""
     docs = [r["doc_id"] for r in results]
     first_rank = None
     for i, d in enumerate(docs, 1):
@@ -49,6 +50,7 @@ def main():
     for mode, label in MODES:
         print("mode:", mode, flush=True)
         if mode == "hybrid_rerank":
+            # 只在重排模式前加载 cross-encoder，避免 BM25/Dense 基线测试时白白加载模型。
             engine._ensure_reranker()
         t0 = time.time()
         per = []
@@ -61,6 +63,7 @@ def main():
                 res = engine.retrieve(q["question"], mode=mode, top_k=K, recall_k=40)
             dt = time.time() - t1
             durations.append(dt)
+            # 每题保存召回文档、chunk、分数和名次指标，方便回看“错在哪里”。
             m = compute_metrics(res, set(q["evidence_doc_ids"]))
             per.append({
                 "id": q["id"], "question": q["question"], "expected_docs": q["evidence_doc_ids"],
@@ -70,6 +73,7 @@ def main():
                 **m,
             })
         n = len(per)
+        # 汇总时先转成百分比，保留一位小数；延迟用毫秒/秒均可读的小数。
         summary = {
             "mode": mode, "label": label, "n": n, "k": K,
             "hit@1": round(sum(x["hit@1"] for x in per) / n * 100, 1),
@@ -88,6 +92,7 @@ def main():
            "metric_definition": "文档级：Top-k chunk 的 doc_id 是否命中 evidence_doc_ids；MRR@5；doc_recall@5=期望文档在 Top-5 中的比例",
            "results": {k: v["summary"] for k, v in all_out.items()},
            "per_question": all_out}
+    # JSON 保存完整明细；CSV 只保存每种策略的一行汇总，便于直接打开对比。
     (config.RESULTS_DIR / "retrieval_compare.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     # summary CSV

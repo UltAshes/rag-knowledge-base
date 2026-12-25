@@ -21,26 +21,32 @@ def tokenize(text: str) -> list[str]:
     for m in TOKEN_RE.finditer(text.lower()):
         s = m.group(0)
         if s.isascii():
+            # 英文、数字保持完整的词/数字串。
             out.append(s)
         elif len(s) == 1:
+            # 单字没有相邻字，直接保留为 unigram。
             out.append(s)
         else:
+            # 中文连续串取所有相邻两字，避免依赖外部中文分词器。
             out.extend(s[i:i + 2] for i in range(len(s) - 1))
     return out
 
 
 def load_chunks(path: str | Path | None = None) -> list[dict]:
+    """逐行读取 chunks.jsonl；每行是一个 chunk 的完整字典。"""
     p = Path(path) if path else config.CHUNKS_PATH
     with p.open("r", encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
 
 
 def load_qa(path: str | Path | None = None) -> list[dict]:
+    """逐行读取评测题 qa_set.jsonl。"""
     p = Path(path) if path else config.QA_PATH
     return [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def l2_normalize(mat: np.ndarray) -> np.ndarray:
+    """按行做 L2 归一化；之后的向量点积就等价于 cosine 相似度。"""
     mat = np.asarray(mat, dtype=np.float32)
     norms = np.linalg.norm(mat, axis=1, keepdims=True)
     norms = np.maximum(norms, 1e-12)
@@ -55,9 +61,11 @@ class BM25Retriever:
         self.k1 = k1
         self.b = b
         self.title_weight = title_weight
+        # 把标题重复 title_weight 次，作为轻量标题加权：提到书名/篇名的块更容易被召回。
         self.doc_tokens = [tokenize(c["text"]) + tokenize(c["title"]) * title_weight for c in chunks]
         self.doc_len = [len(t) for t in self.doc_tokens]
         self.avgdl = sum(self.doc_len) / max(1, len(self.doc_len))
+        # 倒排索引：每个 token 记录 (chunk 行号, 在该块中的出现次数)。
         self.df: Counter[str] = Counter()
         self.postings: dict[str, list[tuple[int, int]]] = defaultdict(list)
         for idx, toks in enumerate(self.doc_tokens):
@@ -72,8 +80,10 @@ class BM25Retriever:
         for tok in tokenize(query):
             if tok not in self.postings:
                 continue
+            # BM25 的 IDF：只出现在少数 chunk 的词权重更高。
             idf = math.log(1.0 + (n - self.df[tok] + 0.5) / (self.df[tok] + 0.5))
             for idx, tf in self.postings[tok]:
+                # 词频饱和度（k1）与长度归一化（b）共同控制该词的贡献。
                 denom = tf + self.k1 * (1 - self.b + self.b * self.doc_len[idx] / self.avgdl)
                 scores[idx] += idf * tf * (self.k1 + 1) / denom
         ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))[:top_k]
@@ -93,6 +103,7 @@ class ChineseEmbedder:
         from fastembed import TextEmbedding
         path = Path(model_path) if model_path else config.EMBED_MODEL_DIR
         self.path = path
+        # fastembed 读取本地 ONNX 目录；不需要联网，也不需要导入 torch。
         self.model = TextEmbedding(model_name=config.EMBED_MODEL_NAME, specific_model_path=str(path),
                                    threads=threads)
 
@@ -102,6 +113,7 @@ class ChineseEmbedder:
 
     def embed_query(self, query: str) -> np.ndarray:
         v = np.asarray(next(iter(self.model.query_embed([query]))), dtype=np.float32).reshape(1, -1)
+        # 与文档向量保持相同长度（已经过 L2 归一化）。
         return l2_normalize(v)[0]
 
 
@@ -117,6 +129,7 @@ class RetrievalEngine:
                  threads: int = 8, load_reranker: bool = False, reranker_path: str | Path | None = None,
                  embedder: ChineseEmbedder | None = None):
         self.chunks = chunks if chunks is not None else load_chunks()
+        # 后续评测/引用校验经常按 chunk_id 回查正文。
         self.chunk_by_id = {c["chunk_id"]: c for c in self.chunks}
         self.threads = threads
         self.bm25 = BM25Retriever(self.chunks)
@@ -124,6 +137,7 @@ class RetrievalEngine:
         self.embeddings: np.ndarray | None = None
         if self.embeddings_path.exists():
             mats = np.load(self.embeddings_path).astype(np.float32)
+            # 行数与 chunk 数必须一一对应，否则向量和 chunk_id 会错位。
             if mats.shape[0] != len(self.chunks):
                 raise ValueError(f"embeddings rows {mats.shape[0]} != chunks {len(self.chunks)}")
             self.embeddings = mats
@@ -140,12 +154,14 @@ class RetrievalEngine:
         return self._embedder
 
     def dense_rank(self, query: str, top_k: int = 30) -> list[dict]:
+        """把问题编码成向量，用矩阵内积找最相似的 top_k 个 chunk。"""
         if self.embeddings is None:
             raise FileNotFoundError(
                 f"未找到 {self.embeddings_path}；请先运行 python build_index.py 生成 embedding 索引"
             )
         embedder = self._ensure_embedder()
         qv = embedder.embed_query(query)
+        # 文档向量已经 L2 归一化，所以内积就是 cosine 相似度。
         scores = self.embeddings @ qv
         order = np.argsort(-scores)[:top_k]
         out = []
@@ -165,7 +181,9 @@ class RetrievalEngine:
                                               threads=self.threads)
 
     def rerank_rank(self, query: str, candidates: list[dict], top_k: int = 5) -> list[dict]:
+        """用 cross-encoder 对候选重新打分并排序（只处理召回得到的候选集）。"""
         self._ensure_reranker()
+        # cross-encoder 同时读取 query 与候选正文，所以这里把标题也拼进去。
         docs = [f"{c['title']}\n{c['text']}" for c in candidates]
         scores = list(self._reranker.rerank(query, docs, batch_size=16))
         merged = []
@@ -179,8 +197,10 @@ class RetrievalEngine:
 
     # ---------- hybrid ----------
     def hybrid_rank(self, query: str, recall_k: int = 30, top_k: int = 20, rrf_k: int = 60) -> list[dict]:
+        """BM25 与 Dense 各取 recall_k，按 RRF 融合后返回 top_k。"""
         bm = self.bm25.search(query, top_k=recall_k)
         de = self.dense_rank(query, top_k=recall_k)
+        # 两种检索的原始分数不可直接相加；RRF 只使用排名，1/(k+rank) 越大越靠前。
         bm_rank = {r["chunk_id"]: i + 1 for i, r in enumerate(bm)}
         de_rank = {r["chunk_id"]: i + 1 for i, r in enumerate(de)}
         scores: dict[str, float] = defaultdict(float)
@@ -202,6 +222,7 @@ class RetrievalEngine:
 
     def retrieve(self, query: str, mode: str = "hybrid_rerank", top_k: int = 5,
                  candidate_k: int = 30, recall_k: int = 40) -> list[dict]:
+        """统一入口；hybrid_rerank 先取 candidate_k 候选，再重排成 top_k。"""
         if mode == "bm25":
             return self.bm25.search(query, top_k=top_k)
         if mode == "dense":

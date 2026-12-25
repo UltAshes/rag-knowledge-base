@@ -18,12 +18,14 @@ def main():
     DEST.mkdir(parents=True, exist_ok=True)
     for name, expected in FILES:
         dest = DEST / name
+        # 已下载且大小正确的分片直接跳过，支持中断后重新运行。
         if dest.exists() and dest.stat().st_size == expected:
             print("exists", name, flush=True); continue
         tmp = dest.with_suffix(dest.suffix + ".part")
         url = f"https://modelscope.cn/models/{REPO}/resolve/master/{name}"
         print("downloading", name, expected/1e9, "GB", flush=True)
         t0 = time.time(); total = 0; last = time.time()
+        # 分块流式写入 .part 文件，每 15 秒打印一次进度。
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, open(tmp, "wb") as f:
             while True:
                 b = r.read(4 * 1024 * 1024)
@@ -35,6 +37,7 @@ def main():
                     last = time.time()
         if tmp.stat().st_size != expected:
             raise RuntimeError(f"size mismatch {tmp.stat().st_size} != {expected}")
+        # 长度校验通过后才改名；否则下次会重新下载。
         tmp.replace(dest)
         print("ok", name, f"{time.time()-t0:.1f}s", flush=True)
     print("done")

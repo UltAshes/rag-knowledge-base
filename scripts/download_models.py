@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MODELS = ROOT / "models"
 UA = {"User-Agent": "Mozilla/5.0 RAGCorpusPrep/1.0"}
 
+# 每个模型：从哪个仓库下、落到本地哪个目录、远程文件到本地文件的重命名关系。
+# fastembed 按本地目录读取 ONNX 文件，所以文件名需要和这里的目标名一致。
 TASKS = [
     {
         "repo": "Xenova/bge-small-zh-v1.5",
@@ -43,6 +45,7 @@ TASKS = [
 
 
 def repo_sizes(repo):
+    """向 ModelScope 查询仓库文件清单，返回“路径 -> 字节数”，用于校验下载是否完整。"""
     u = f"https://modelscope.cn/api/v1/models/{repo}/repo/files?Revision=master&Recursive=True"
     req = urllib.request.Request(u, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -51,6 +54,7 @@ def repo_sizes(repo):
 
 
 def download(repo, path, dest, expected):
+    """流式下载单个文件到 .part，校验大小后再原子替换为正式文件。"""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size == expected and expected > 0:
         print(f"  exists {path} ({expected/1e6:.1f} MB)")

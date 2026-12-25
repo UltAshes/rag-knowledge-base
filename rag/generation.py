@@ -12,6 +12,7 @@ from typing import Protocol
 from . import config
 
 CITATION_RE = re.compile(r"\[(\d+)\]")
+# os.add_dll_directory() 返回的句柄必须一直被引用，否则目录注册会失效。
 _CUDA_DLL_HANDLES = []
 
 
@@ -21,6 +22,7 @@ def register_cuda_runtime_dirs():
     cuda_dir = config.ROOT / "cuda125"
     if not cuda_dir.is_dir():
         return
+    # 三个 DLL 可能分布在不同子目录，逐个找到后注册给 Windows 加载器。
     for leaf in ("cublas64_12.dll", "cudart64_12.dll", "cublasLt64_12.dll"):
         for p in cuda_dir.rglob(leaf):
             d = str(p.parent)
@@ -46,6 +48,7 @@ USER_PROMPT_TEMPLATE = "资料：\n{context}\n\n问题：{question}"
 def format_contexts(results: list[dict]) -> str:
     """把检索结果格式化为编号上下文。"""
     parts = []
+    # 编号从 1 开始；模型回答里的 [n] 就是这里的第 n 条，便于回溯来源。
     for i, r in enumerate(results, 1):
         parts.append(f"[{i}] 标题：{r['title']}（文档 {r['doc_id']}，{r['type']}）\n{r['text'].strip()}")
     return "\n\n".join(parts)
@@ -57,10 +60,12 @@ def build_messages(question: str, results: list[dict]) -> list[dict]:
 
 
 def extract_citations(answer: str) -> list[int]:
+    """提取回答中所有 [数字] 引用，去重并升序返回。"""
     return sorted(set(int(n) for n in CITATION_RE.findall(answer or "")))
 
 
 def validate_citations(answer: str, n_context: int) -> dict:
+    """只校验引用编号是否在 1..n_context 内；是否真正支持该句要靠评测/人工检查。"""
     c = extract_citations(answer)
     return {
         "cited_numbers": c,
@@ -89,6 +94,7 @@ class OpenAICompatibleGenerator:
             raise RuntimeError("未设置 RAG_LLM_API_KEY（或 DEEPSEEK_API_KEY）；也可改用默认的 --llm llama 本地 Qwen")
 
     def generate(self, messages: list[dict], max_new_tokens: int = 300) -> str:
+        # 兼容只给 base_url 或给完整 /chat/completions 地址两种配置。
         url = self.base_url if self.base_url.endswith("/chat/completions") else self.base_url + "/chat/completions"
         payload = {
             "model": self.model, "messages": messages, "temperature": 0,
@@ -114,15 +120,18 @@ class LlamaCppGenerator:
     def __init__(self, model_path: str | None = None, n_ctx: int | None = None,
                  n_threads: int | None = None, n_gpu_layers: int | None = None,
                  verbose: bool = False):
+        # 必须在导入 llama_cpp 之前注册 CUDA 依赖目录，Windows 才能成功加载 llama.dll。
         register_cuda_runtime_dirs()
         from llama_cpp import Llama
         if model_path is None:
+            # 只传第一个分片；llama.cpp 会按分片命名自动加载后续文件。
             parts = sorted(config.LLM_GGUF_DIR.glob("*q4_k_m*00001*.gguf"))
             if not parts:
                 raise FileNotFoundError(f"找不到 GGUF 模型：{config.LLM_GGUF_DIR}")
             model_path = str(parts[0])
         self.model_path = str(model_path)
         if n_ctx is None:
+            # 上下文窗口：需容纳 system prompt、3~5 个 chunk 和回答。
             n_ctx = int(os.environ.get("RAG_LLM_CTX", "8192"))
         if n_threads is None:
             n_threads = int(os.environ.get("RAG_LLM_THREADS", "12"))
@@ -132,6 +141,7 @@ class LlamaCppGenerator:
                 n_gpu_layers = int(env_gpu)
             else:
                 try:
+                    # 有 CUDA 支持时尽量把全部层 offload；不支持时回退到非 GPU 模式。
                     from llama_cpp import llama_cpp as _lc
                     n_gpu_layers = -1 if bool(_lc.llama_supports_gpu_offload()) else 0
                 except Exception:
@@ -143,6 +153,7 @@ class LlamaCppGenerator:
         self.n_gpu_layers = n_gpu_layers
 
     def generate(self, messages: list[dict], max_new_tokens: int = 220) -> str:
+        # temperature=0：贪心解码，让相同输入尽量得到稳定输出。
         out = self.llm.create_chat_completion(
             messages=messages, max_tokens=max_new_tokens, temperature=0.0,
         )
@@ -153,9 +164,11 @@ def answer_question(question: str, engine, generator: Generator, top_k: int = 5,
                     max_new_tokens: int = 220) -> dict:
     """检索+重排 → 拼编号上下文 → 生成 → 解析/校验引用。"""
     t0 = time.time()
+    # 默认走四种策略中最完整的 hybrid_rerank；top_k 是交给模型的 chunk 数。
     results = engine.retrieve(question, mode="hybrid_rerank", top_k=top_k)
     messages = build_messages(question, results)
     answer = generator.generate(messages, max_new_tokens=max_new_tokens)
+    # 生成后才做引用校验，不通过（例如编号越界）会记录在 invalid_citations。
     v = validate_citations(answer, len(results))
     return {
         "question": question,
@@ -163,6 +176,7 @@ def answer_question(question: str, engine, generator: Generator, top_k: int = 5,
         "citations": v["cited_numbers"],
         "has_citation": v["has_citation"],
         "invalid_citations": v["invalid_citations"],
+        # sources 给 CLI/界面展示，retrieved 保留分数和片段，便于评测与调试。
         "sources": [
             {"n": i, "chunk_id": r["chunk_id"], "doc_id": r["doc_id"], "title": r["title"],
              "url": r.get("url", "")}
