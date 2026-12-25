@@ -1,5 +1,0 @@
-﻿mode,label,n,k,hit@1,hit@3,hit@5,mrr@5,doc_recall@5,avg_latency_s,p95_latency_s,total_seconds
-bm25,BM25,42,5,97.6,97.6,97.6,0.976,96.0,0.0,0.0,0.0
-dense,Dense (bge-small-zh),42,5,95.2,95.2,97.6,0.958,96.0,0.02,0.004,0.9
-hybrid,BM25+Dense RRF,42,5,97.6,97.6,97.6,0.976,96.8,0.002,0.003,0.1
-hybrid_rerank,Hybrid RRF + bge-reranker,42,5,100.0,100.0,100.0,1.0,100.0,1.637,1.849,68.8

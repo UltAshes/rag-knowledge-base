@@ -20,7 +20,7 @@ import sys
 import time
 from pathlib import Path
 
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
@@ -104,8 +104,32 @@ def cited_source_text(rec: dict) -> str:
     return "\n".join(lines)
 
 
+def read_existing_reviews(path: Path) -> dict:
+    """重新生成评审表时保留已填的人工判断/引用是否支持/备注。"""
+    if not path.exists():
+        return {}
+    try:
+        wb = load_workbook(path, read_only=True, data_only=True)
+        ws = wb["评审表"]
+        headers = [c.value for c in next(ws.iter_rows(min_row=1, max_row=1))]
+        i_id = headers.index("题号")
+        i_verdict = headers.index("人工判断")
+        i_support = headers.index("引用是否支持")
+        i_notes = headers.index("备注")
+        saved = {}
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            qid = row[i_id]
+            if qid:
+                saved[str(qid)] = (row[i_verdict], row[i_support], row[i_notes])
+        wb.close()
+        return saved
+    except Exception:
+        return {}
+
+
 def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path):
     """生成人工评审 Excel：主表用于判定，第二张表保留模型实际看到的上下文。"""
+    preserved = read_existing_reviews(out_path)
     wb = Workbook()
     ws = wb.active
     ws.title = "评审表"
@@ -125,6 +149,7 @@ def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path):
     for row_i, rec in enumerate(records, 2):
         run = rec["run"]
         citations = " ".join(f"[{n}]" for n in run.get("citations", [])) or "（无）"
+        manual = preserved.get(rec["id"], ("", "", ""))
         values = [
             rec["id"], rec["question_type"], rec["difficulty"],
             "是" if rec.get("answerable", True) else "否",
@@ -132,7 +157,7 @@ def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path):
             citations, cited_source_text(rec),
             "\n".join(rec.get("evidence_quotes", [])),
             rec.get("notes", ""),
-            "", "", "",
+            manual[0], manual[1], manual[2],
         ]
         for col, value in enumerate(values, 1):
             cell = ws.cell(row=row_i, column=col, value=value)

@@ -28,4 +28,4 @@
 
 ## 下一步数据流
 
-`build_index.py` → `artifacts/chunk_embeddings.npy`（BGE-small-zh-v1.5，512 维）→ `evaluate_retrieval.py`（检索对比）→ `generate_manual_review.py`（生成答案并导出人工评审表）。
+`build_index.py` → `artifacts/chunk_embeddings.npy`（BGE-small-zh-v1.5，512 维）→ `generate_manual_review.py`（生成答案并导出人工评审表）。

@@ -1,39 +1,54 @@
 # 古籍与传统文化 RAG 知识库问答
 
-一个可本地运行的 RAG 问答项目：以 46 篇维基百科条目和维基文库原文为资料，先用 **BM25 + BGE 向量检索 + RRF + Reranker** 找证据，再用 **Qwen2.5-7B-Instruct Q4_K_M** 生成带引用编号的答案；资料不足时明确拒答。项目包含清洗后的语料、向量索引、50 条带证据的评测题和一份供人工判断答案的评审表。
+一个可本地运行的 RAG 问答项目：以 46 篇维基百科条目和维基文库原文为资料，先用 **BM25 + BGE 向量检索 + RRF + Reranker** 找证据，再用 **Qwen2.5-7B-Instruct Q4_K_M** 生成带引用编号的答案；资料不足时明确拒答。
 
-- [检索指标说明](reports/EVALUATION.md)
+项目不自动判断答案或检索结果对错，所有“正确/错误、是否命中”的判断都来自人工阅读 Top5 原文。
+
+- 答案评审表：`eval/results/manual_review_50.xlsx`
+- 检索评审表：`eval/results/retrieval_manual_review_42.xlsx`
+- [评审方法与当前结果](reports/EVALUATION.md)
 - [GPU 启用说明（Windows）](docs/GPU_SETUP.md)
-- 人工评审表：`eval/results/manual_review_50.xlsx`
 
-## 检索结果（42 条可答题，文档级，Top5）
+## 答案人工评审（50 题）
 
-| 方法 | Hit@1 | doc_recall@5 | Top5 含证据句 | 平均延迟 |
+50 条题的回答由本地 Qwen2.5-7B-Instruct 生成，在 `manual_review_50.xlsx` 中逐题判断：
+
+- 表格包含：题号、题型、难度、是否可答、问题、参考答案、模型回答、引用编号、引用来源、参考证据摘录、题目说明；
+- 最后三列：**人工判断**、**引用是否支持**、**备注**；
+- `检索上下文` sheet：模型实际看到的 chunk 全文、重排分数、是否被引用；
+- `填写说明` sheet：选项和填写方法。
+
+当前表的 **助手初审**结果（可自行修改）：
+
+| 人工判断 | 数量 |
+|---|---:|
+| 正确 | 40 |
+| 部分正确 | 1（E25）|
+| 错误 | 1（E42）|
+| 合理拒答 | 8（R01–R08）|
+
+引用支持：39 条“是”，2 条“部分”（E25、E31），9 条“无引用”（8 条拒答 + E42）。
+
+这是助手阅读原文后的初审，不是独立人工标注；请以表中的备注和来源再做复核。
+
+## 检索人工评审（4 策略 × 42 可答题）
+
+`retrieval_manual_review_42.xlsx` 保存了四策略 Top5 与人工初审结论。判定口径：
+
+- **完整**：Top5 里已有足够原文证据，能回答整道题；
+- **部分**：只覆盖一部分子问题，或只有间接线索；
+- **未命中**：Top5 没有可用于回答该题的证据。
+
+| 方法 | 完整命中 | 部分命中 | 未命中 | 完整命中率 |
 |---|---:|---:|---:|---:|
-| BM25（字符 bigram + 标题加权） | 97.6% | 96.0% | 90.5% | ~0.002s |
-| Dense（BGE-small-zh-v1.5，512 维） | 95.2% | 96.0% | 95.2% | 0.02s |
-| Hybrid：BM25 + Dense → RRF | 97.6% | 96.8% | 90.5% | 0.002s |
-| **Hybrid + bge-reranker-base** | **100%** | **100%** | **100%** | **1.64s** |
+| BM25 | 38 | 3 | 1 | 90.5% |
+| Dense（BGE-small-zh-v1.5） | 38 | 3 | 1 | 90.5% |
+| Hybrid（BM25 + Dense → RRF） | 38 | 3 | 1 | 90.5% |
+| **Hybrid + bge-reranker-base** | **42** | **0** | **0** | **100.0%** |
 
-> 这里的指标只评价**检索**：有没有找到期望文档/证据句。它不判断模型生成的自然语言答案是否正确。
-
-## 人工评审（不做自动打分）
-
-50 条题的回答全部由本地 Qwen2.5-7B-Instruct 生成，写入：
-
-```text
-eval/results/manual_review_50.xlsx
-```
-
-这个 Excel 里有三张表：
-
-- **评审表**：题号、题型、难度、是否可答、问题、参考答案、模型回答、引用编号、引用来源、参考证据摘录、题目说明，最后三列留空：**人工判断**、**引用是否支持**、**备注**；
-- **检索上下文**：模型当时看到的全部 chunk 全文、重排分数、是否被答案引用；
-- **填写说明**：判分选项和填写方式。
-
-“人工判断”下拉选项：正确 / 部分正确 / 错误 / 合理拒答。项目**不自动判断回答正确与否**，由人工查看参考答案、引用来源和检索上下文后填写。
-
-原始生成记录（JSONL）在 `eval/results/answers_gpu_50.jsonl`，包含每一题的答案、引用、来源、检索 chunk 等。
+- 评审表含“检索评审”“方法汇总”“判定口径”“Top5明细”四张表；
+- 每个不完整案例都在“依据/备注”写了原因，例如“只找到了三本书中的两本”“顶部段落只有间接线索”；
+- 这仍是助手初审，允许同义改写和一步推断；它不等同于独立人工标注。
 
 ## 系统架构
 
@@ -45,11 +60,11 @@ eval/results/manual_review_50.xlsx
         BGE-small-zh-v1.5 embedding ─────┤
   → RRF 融合 Top30 → bge-reranker-base → Top5
   → Qwen2.5-7B-Instruct Q4_K_M → 带 [n] 引用的答案 / 资料不足拒答
-  → 人工评审表
+  → 答案评审表、检索评审表
 ```
 
 - **BM25**：中文字符 bigram，k1=1.5，b=0.75，标题重复 4 次加权。
-- **Dense**：BGE-small-zh-v1.5，512 维、L2 归一化、cosine；用 numpy 直接做内积（535 条数据无需向量库）。
+- **Dense**：BGE-small-zh-v1.5，512 维、L2 归一化、cosine；用 numpy 直接做内积。
 - **Hybrid**：两路各取 Top40 → RRF（k=60）→ Top30 候选。
 - **Rerank**：bge-reranker-base（ONNX 量化）对 30 个候选打分 → 取 Top5；生成时用 Top3（问题里出现 ≥2 个《书名》时自动扩到 Top5）。
 - **生成**：本地 llama.cpp 推理，Qwen2.5-7B-Instruct Q4_K_M GGUF，贪心解码（`temperature=0`），`max_new_tokens=160`。
@@ -63,12 +78,11 @@ artifacts/             BGE 向量索引（535×512）+ 对齐文件
 eval/                  50 条正式评测题 + 字段说明 + 结果
 models/                模型下载目录（模型权重不进 Git，见 models/README.md）
 scripts/               下载模型、安装 CUDA Runtime 的脚本
-reports/EVALUATION.md  检索指标说明
+reports/EVALUATION.md  评审方法、当前结果与局限
 docs/                  GPU 启用说明
 ask.py                 命令行问答 demo
 build_index.py         重建 embedding 索引
-evaluate_retrieval.py  4 种检索策略对比
-generate_manual_review.py  生成 50 题答案并导出人工评审 Excel
+generate_manual_review.py  批量生成答案并导出人工评审 Excel
 ```
 
 ## 快速开始
@@ -99,9 +113,8 @@ GPU 在 Windows 下还需要 CUDA 12.5 Runtime：先运行 `powershell -Executio
 
 ```powershell
 python build_index.py          # 重新计算 535 个 chunk 的 embedding
-python evaluate_retrieval.py   # 重跑 4 种检索策略
-python generate_manual_review.py  # 生成 50 题答案并刷新人工评审 Excel
-python generate_manual_review.py --refresh  # 忽略已有答案，重新生成全部 50 题
+python generate_manual_review.py  # 复用答案并刷新人工评审 Excel
+python generate_manual_review.py --refresh  # 重新生成全部 50 题答案
 python generate_manual_review.py --limit 3  # 只跑前 3 条（调试）
 ```
 
@@ -114,8 +127,8 @@ python generate_manual_review.py --limit 3  # 只跑前 3 条（调试）
 ## 已知限制
 
 - 50 条评测集是自建、小规模、与语料同源；不是第三方基准。
-- 答案正确性需要人工评审；人工判断也有主观性，建议结合引用来源和检索上下文。
+- 当前评审是助手初审，不是独立人工标注；人工判断也有主观性。
 - 目前没有查询改写、多轮对话、流式输出、Web UI 和服务化压测。
 - 模型权重和 CUDA/虚拟环境不随仓库分发。
 
-更完整的检索指标定义见 [reports/EVALUATION.md](reports/EVALUATION.md)。
+更完整的评审口径与备注见 [reports/EVALUATION.md](reports/EVALUATION.md)。

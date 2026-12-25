@@ -1,0 +1,879 @@
+{
+ "criteria": "人工初审：Top5是否包含回答整题所需的全部关键证据；完整/部分/未命中",
+ "summary": {
+  "bm25": {
+   "n": 42,
+   "complete": 38,
+   "partial": 3,
+   "miss": 1
+  },
+  "dense": {
+   "n": 42,
+   "complete": 38,
+   "partial": 3,
+   "miss": 1
+  },
+  "hybrid": {
+   "n": 42,
+   "complete": 38,
+   "partial": 3,
+   "miss": 1
+  },
+  "hybrid_rerank": {
+   "n": 42,
+   "complete": 42,
+   "partial": 0,
+   "miss": 0
+  }
+ },
+ "labels": {
+  "bm25": [
+   {
+    "id": "E01",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E02",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E03",
+    "verdict": "未命中",
+    "note": "Top5 是与问题无关的《庄子》《说文》等段落，没有《大学》三纲领。"
+   },
+   {
+    "id": "E04",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E05",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E06",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E07",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E08",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E09",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E10",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E11",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E12",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E13",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E14",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E15",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E16",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E17",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E18",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E19",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E20",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E21",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E22",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E23",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E24",
+    "verdict": "完整",
+    "note": "Top5 的 W06-c006 出现“十三篇／十三篇为上卷”，虽不是参考引文原句，但足以回答。"
+   },
+   {
+    "id": "E25",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E26",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E27",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E28",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E29",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E30",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E31",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E32",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E33",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E34",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E35",
+    "verdict": "部分",
+    "note": "只覆盖《天工开物》《本草纲目》的作者，缺《梦溪笔谈》。"
+   },
+   {
+    "id": "E36",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E37",
+    "verdict": "部分",
+    "note": "《资治通鉴》段落有按年代编纂的线索，但没有明确“编年体”；《左传》Top5 也未给体裁，不能完整回答。"
+   },
+   {
+    "id": "E38",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E39",
+    "verdict": "部分",
+    "note": "Top5 有《世说新语》“志人小说”的证据，但缺《红楼梦》类型，且《聊斋志异》的类型证据不完整。"
+   },
+   {
+    "id": "E40",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E41",
+    "verdict": "完整",
+    "note": "Top5 的 W18-c044 明确说“《红楼梦》的作者为曹雪芹”，足以回答，虽然与参考引文不是原句。"
+   },
+   {
+    "id": "E42",
+    "verdict": "完整",
+    "note": ""
+   }
+  ],
+  "dense": [
+   {
+    "id": "E01",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E02",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E03",
+    "verdict": "未命中",
+    "note": "Top5 是《本草纲目》《论语》等无关段落，没有《大学》三纲领。"
+   },
+   {
+    "id": "E04",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E05",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E06",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E07",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E08",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E09",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E10",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E11",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E12",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E13",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E14",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E15",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E16",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E17",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E18",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E19",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E20",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E21",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E22",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E23",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E24",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E25",
+    "verdict": "部分",
+    "note": "Top5 出现“五经”“汉武帝”等零散字样，但没有直接说明所举五书被尊为《五经》。"
+   },
+   {
+    "id": "E26",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E27",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E28",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E29",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E30",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E31",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E32",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E33",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E34",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E35",
+    "verdict": "部分",
+    "note": "Top5 只覆盖了《梦溪笔谈》的作者；《天工开物》没有，其他作者证据不完整。"
+   },
+   {
+    "id": "E36",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E37",
+    "verdict": "完整",
+    "note": "Top5 同时包含《左传》是编年体（W11-c001）与《资治通鉴》是编年体（W10-c002）的证据。"
+   },
+   {
+    "id": "E38",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E39",
+    "verdict": "部分",
+    "note": "Top5 有《聊斋志异》是奇闻轶事小说的证据，但没有《世说新语》和《红楼梦》的类型。"
+   },
+   {
+    "id": "E40",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E41",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E42",
+    "verdict": "完整",
+    "note": ""
+   }
+  ],
+  "hybrid": [
+   {
+    "id": "E01",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E02",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E03",
+    "verdict": "未命中",
+    "note": "Top5 没有《大学》相关内容。"
+   },
+   {
+    "id": "E04",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E05",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E06",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E07",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E08",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E09",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E10",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E11",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E12",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E13",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E14",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E15",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E16",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E17",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E18",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E19",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E20",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E21",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E22",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E23",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E24",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E25",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E26",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E27",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E28",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E29",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E30",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E31",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E32",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E33",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E34",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E35",
+    "verdict": "部分",
+    "note": "Top5 的 W24-c001、W21 段落分别支持《本草纲目》《梦溪笔谈》作者；W20-c004 只提到宋应星，没有明确说他是作者。"
+   },
+   {
+    "id": "E36",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E37",
+    "verdict": "部分",
+    "note": "Top5 的 W10-c002 支持《资治通鉴》是编年体；《左传》在 Top5 的段落 W11-c004 没有说体裁，只覆盖了一半。"
+   },
+   {
+    "id": "E38",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E39",
+    "verdict": "部分",
+    "note": "Top5 有《聊斋志异》等段落，但没有明确的“志人小说/奇闻轶事/章回体”三项类型证据。"
+   },
+   {
+    "id": "E40",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E41",
+    "verdict": "完整",
+    "note": "Top5 的 W18-c044/W18-c049 明确出现“《红楼梦》的作者为曹雪芹”“雪芹撰写了《红楼梦》”。"
+   },
+   {
+    "id": "E42",
+    "verdict": "完整",
+    "note": ""
+   }
+  ],
+  "hybrid_rerank": [
+   {
+    "id": "E01",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E02",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E03",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E04",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E05",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E06",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E07",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E08",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E09",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E10",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E11",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E12",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E13",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E14",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E15",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E16",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E17",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E18",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E19",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E20",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E21",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E22",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E23",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E24",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E25",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E26",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E27",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E28",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E29",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E30",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E31",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E32",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E33",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E34",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E35",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E36",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E37",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E38",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E39",
+    "verdict": "完整",
+    "note": "W17-c001 说志人小说；W19-c001 说奇闻轶事小说；W18-c033 说“红楼梦是章回体古典长篇小说”，与参考引文措辞不同但等价。"
+   },
+   {
+    "id": "E40",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E41",
+    "verdict": "完整",
+    "note": ""
+   },
+   {
+    "id": "E42",
+    "verdict": "完整",
+    "note": "Top5 同时有《楚辞》收《离骚》及《诗经》的内容，能做“不属于诗经、属于楚辞”的答案；但从证据到否定结论需要一步推断。"
+   }
+  ]
+ }
+}
