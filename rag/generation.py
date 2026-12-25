@@ -107,7 +107,7 @@ class OpenAICompatibleGenerator:
 class LlamaCppGenerator:
     """Qwen2.5-7B-Instruct Q4_K_M（GGUF）经 llama-cpp-python 推理，默认尝试全部层 offload 到 GPU。
 
-    可用环境变量 RAG_GPU_LAYERS 控制 offload 层数：-1=全部尽量放 GPU，0=纯 CPU。
+    可用环境变量 RAG_GPU_LAYERS 控制 offload 层数：-1=尽量全部放 GPU，0=关闭 GPU offload。
     可用 RAG_LLM_CTX 调整上下文窗口（默认 8192）。
     """
 

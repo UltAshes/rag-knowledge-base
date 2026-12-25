@@ -1,6 +1,6 @@
 # Windows GPU 启用说明
 
-本项目的 CUDA 版用 `llama-cpp-python 0.3.26`（CUDA 12.5 wheel）+ RTX 5070 验证通过。Windows 下光有 NVIDIA 驱动不够：`ggml-cuda.dll` 还需要 CUDA Runtime 的 `cudart64_12.dll` 和 cuBLAS 的 `cublas64_12.dll`。本目录提供一键脚本补齐。
+本项目的 CUDA 版用 `llama-cpp-python 0.3.26`（CUDA 12.5 wheel）+ RTX 5070 验证通过。Windows 下光有 NVIDIA 驱动不够：`ggml-cuda.dll` 还需要 CUDA Runtime 的 `cudart64_12.dll` 和 cuBLAS 的 `cublas64_12.dll`。仓库提供一键脚本补齐。
 
 ## 前提
 
@@ -32,7 +32,7 @@ python -m pip install llama-cpp-python==0.3.26 --extra-index-url https://abetlen
 ```
 
 > 这个 wheel 约 500 MB；如果下载慢，可用浏览器/下载工具从同一版本的官方 wheel 索引获取后本地安装。
-> 之前装过 CPU 版也没关系，`pip install` 会覆盖它。
+> 如果之前装过其他版本也没关系，`pip install` 会覆盖它。
 
 验证 CUDA 是否可用：
 
@@ -48,14 +48,10 @@ python -c "from rag.generation import register_cuda_runtime_dirs; register_cuda_
 python ask.py "《大学》开篇提出的三纲领是什么？"
 ```
 
-- 默认会自动检测：有 CUDA 支持时 `n_gpu_layers=-1`（尽量把所有层放 GPU），否则 CPU。
+- 默认会自动检测 CUDA 支持：有 GPU 时 `n_gpu_layers=-1`（尽量把所有层放 GPU）。
 - 每个**新进程**的第一次生成会有约 40 秒的 CUDA 初始化/warm-up；同一进程内的后续请求约 2–3 秒/题。
-- 50 题评测因此最好用 GPU （约 150 秒，CPU 约 953 秒）；单条 `ask.py` demo 如果不想等 warm-up，可以临时用 CPU。
-- 强制 CPU：`$env:RAG_GPU_LAYERS = "0"`。
-- 如果 GPU 版出问题，可回退 CPU wheel：
-  ```powershell
-  python -m pip install --force-reinstall --no-deps llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-  ```
+- 50 题评测约 150 秒。
+- 兜底：如果没有可用的 GPU，程序会自动回退到 llama.cpp 的非 GPU 运行方式；也可以设置 `RAG_GPU_LAYERS=0` 临时关闭 GPU offload。
 
 下载链接和校验值：
 

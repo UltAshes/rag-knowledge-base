@@ -20,7 +20,7 @@
 
 - 可答 42 条：**41 条关键词正确且引用编号合法（97.6%）**
 - 无答案 8 条：**8/8 正确拒答且不引用来源**
-- 50 题端到端总耗时 **150.6 秒**：新进程首题约 41 秒（CUDA 初始化/warm-up），之后约 **2.24 秒/题**（全 50 题均值 3.01 秒）；CPU 对照均值 19.06 秒/题。
+- 50 题端到端总耗时 **150.6 秒**：新进程首题约 41 秒（CUDA 初始化/warm-up），之后约 **2.24 秒/题**（全 50 题均值 3.01 秒）。
 - 唯一失败：E42「《诗经》是否收录《离骚》」（需要否定推断 + 跨文档）
 - 说明：关键词/引用检查是自动代理指标，不等同于语义忠实度（见评测报告中的 E25 讨论）
 
@@ -66,7 +66,7 @@ evaluate_answers.py    端到端生成评测
 
 ## 快速开始
 
-环境：Python 3.12（在 Windows 11 + RTX 5070 上验证；Linux 上同样可以用 CPU 运行，需要自行安装对应平台的 `llama-cpp-python`）。仓库不包含模型权重和虚拟环境。
+环境：Python 3.12（在 Windows 11 + RTX 5070 上验证）。仓库不包含模型权重和虚拟环境。
 
 ```powershell
 # 1) 创建环境并安装基础依赖
@@ -74,10 +74,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 
-# 2) 单独安装 llama-cpp-python（按平台选择一个）
-# CPU（Windows）：
-python -m pip install llama-cpp-python==0.3.38 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-# GPU（Windows + CUDA 12.5，Python 3.12）：
+# 2) 单独安装 GPU 版 llama-cpp-python（Windows + CUDA 12.5，Python 3.12）
 python -m pip install llama-cpp-python==0.3.26 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu125
 
 # 3) 下载模型（约 4.8GB：BGE 两个模型 + Qwen GGUF）
@@ -89,7 +86,7 @@ python ask.py "《大学》开篇提出的三纲领是什么？"
 python ask.py "《大学》开篇提出的三纲领是什么？" --show-context
 ```
 
-GPU 在 Windows 下还需要 CUDA 12.5 Runtime：先运行 `powershell -ExecutionPolicy Bypass -File scripts/setup_cuda_runtime.ps1`，再按 [docs/GPU_SETUP.md](docs/GPU_SETUP.md) 安装 CUDA 版 llama-cpp-python 并验证。默认会自动检测 GPU；设置 `RAG_GPU_LAYERS=0` 可强制 CPU。
+GPU 在 Windows 下还需要 CUDA 12.5 Runtime：先运行 `powershell -ExecutionPolicy Bypass -File scripts/setup_cuda_runtime.ps1`，再按 [docs/GPU_SETUP.md](docs/GPU_SETUP.md) 安装 CUDA 版 llama-cpp-python 并验证。
 
 其他入口：
 
@@ -99,7 +96,7 @@ python evaluate_retrieval.py   # 重跑 4 种检索策略
 python evaluate_answers.py --llm llama --label qwen25_7b_q4km_cuda_v2 --top-k 3 --adaptive-topk --max-new-tokens 160
 ```
 
-> GPU 首次生成请求会有约 40 秒 CUDA warm-up；单条 CLI 每次都会重新付这个代价，批量评测/连续服务才划算（50 题总耗时 150.6 秒，而 CPU 为 952.9 秒）。
+> GPU 首次生成请求会有约 40 秒 CUDA warm-up；单条 CLI 每次都会重新付这个代价，批量评测/连续服务才划算（50 题总耗时 150.6 秒）。
 
 ## 数据来源
 
