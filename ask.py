@@ -6,7 +6,6 @@
     python ask.py "天工开物是谁写的"
     python ask.py "先天下之忧而忧的下一句" --top-k 5
     python ask.py "..." --llm api          # 需先设 RAG_LLM_API_KEY（DeepSeek 等兼容 API）
-    python ask.py "..." --llm qwen15       # 旧的小模型基线（不推荐）
 """
 from __future__ import annotations
 
@@ -16,13 +15,11 @@ import sys
 
 
 def make_generator(kind: str):
-    from rag.generation import LlamaCppGenerator, LocalQwenGenerator, OpenAICompatibleGenerator
+    from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator
     if kind == "llama":
         return LlamaCppGenerator()
     if kind == "api":
         return OpenAICompatibleGenerator()
-    if kind == "qwen15":
-        return LocalQwenGenerator()
     raise ValueError(kind)
 
 
@@ -33,8 +30,8 @@ def main():
         pass
     ap = argparse.ArgumentParser(description="RAG 知识库问答（BM25 + BGE embedding + rerank + Qwen 生成）")
     ap.add_argument("question", nargs="+", help="问题")
-    ap.add_argument("--llm", choices=["llama", "api", "qwen15"], default="llama",
-                    help="生成模型：llama=本地 Qwen2.5-7B Q4（默认）；api=OpenAI 兼容 API；qwen15=旧的 1.5B")
+    ap.add_argument("--llm", choices=["llama", "api"], default="llama",
+                    help="生成模型：llama=本地 Qwen2.5-7B Q4（默认）；api=OpenAI 兼容 API")
     ap.add_argument("--top-k", type=int, default=3, help="送入生成模型的 chunk 数（默认3；Top5 用于检索指标）")
     ap.add_argument("--max-new-tokens", type=int, default=220)
     ap.add_argument("--show-context", action="store_true", help="打印完整检索上下文")

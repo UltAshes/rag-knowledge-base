@@ -7,7 +7,6 @@ HF 直连不可用、hf-mirror 限流，所以改用 ModelScope 的 Xenova ONNX 
   models/bge-reranker-base/onnx/model.onnx       (对应 BAAI/bge-reranker-base 描述)
 """
 import json
-import sys
 import time
 import urllib.request
 from pathlib import Path

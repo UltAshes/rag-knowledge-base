@@ -16,7 +16,7 @@ _CUDA_DLL_HANDLES = []
 
 
 def register_cuda_runtime_dirs():
-    """若用户把 NVIDIA CUDA 12 运行库解压到了 `cuda125/`，把含 DLL 的目录注册进
+    """若把 NVIDIA CUDA 12 运行库解压到了 `cuda125/`，把含 DLL 的目录注册进
     Windows DLL 搜索路径（llama.cpp 的 ggml-cuda.dll 依赖 cublas64_12.dll / cudart64_12.dll）。"""
     cuda_dir = config.ROOT / "cuda125"
     if not cuda_dir.is_dir():
@@ -73,43 +73,6 @@ class Generator(Protocol):
     def generate(self, messages: list[dict], max_new_tokens: int = 256) -> str: ...
 
 
-class LocalQwenGenerator:
-    """本地 Qwen2.5-1.5B-Instruct 贪婪解码。CPU 可跑，无 API Key 依赖。"""
-
-    def __init__(self, model_dir: str | None = None, threads: int = 8, load=True):
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-
-        self.torch = torch
-        torch.set_num_threads(max(1, int(threads)))
-        self.model_dir = model_dir or str(config.LLM_DIR)
-        self.tokenizer = AutoTokenizer.from_pretrained(self.model_dir, local_files_only=True)
-        self.model = None
-        if load:
-            self._load()
-
-    def _load(self):
-        if self.model is None:
-            from transformers import AutoModelForCausalLM
-            self.model = AutoModelForCausalLM.from_pretrained(
-                self.model_dir, dtype=self.torch.float32, local_files_only=True
-            )
-            self.model.eval()
-        return self.model
-
-    def generate(self, messages: list[dict], max_new_tokens: int = 256) -> str:
-        model = self._load()
-        prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        inputs = self.tokenizer(prompt, return_tensors="pt")
-        with self.torch.inference_mode():
-            out = model.generate(
-                **inputs, max_new_tokens=max_new_tokens, do_sample=False,
-                pad_token_id=self.tokenizer.eos_token_id,
-            )
-        new_tokens = out[0][inputs["input_ids"].shape[1]:]
-        return self.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
-
-
 class OpenAICompatibleGenerator:
     """DeepSeek / 其他 OpenAI 兼容 chat completions API。
 
@@ -123,7 +86,7 @@ class OpenAICompatibleGenerator:
         self.model = model or os.environ.get("RAG_LLM_MODEL") or "deepseek-chat"
         self.timeout = timeout
         if not self.api_key:
-            raise RuntimeError("未设置 RAG_LLM_API_KEY（或 DEEPSEEK_API_KEY）；也可改用 --llm local 本地 Qwen")
+            raise RuntimeError("未设置 RAG_LLM_API_KEY（或 DEEPSEEK_API_KEY）；也可改用默认的 --llm llama 本地 Qwen")
 
     def generate(self, messages: list[dict], max_new_tokens: int = 300) -> str:
         url = self.base_url if self.base_url.endswith("/chat/completions") else self.base_url + "/chat/completions"

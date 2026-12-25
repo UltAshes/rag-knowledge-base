@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """从 ModelScope 下载 Qwen2.5-7B-Instruct 的 Q4_K_M GGUF（两个分片）。"""
-import sys
 import time
 import urllib.request
 from pathlib import Path

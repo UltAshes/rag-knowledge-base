@@ -15,19 +15,16 @@ import re
 import statistics
 import sys
 import time
-from pathlib import Path
 
 from zhconv import convert
 
 from rag import config
-from rag.generation import (LlamaCppGenerator, LocalQwenGenerator,
-                            OpenAICompatibleGenerator, answer_question)
+from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator, answer_question
 from rag.retrieval import RetrievalEngine, load_qa
 
 NORM_RE = re.compile(r"[\s，。！？；：,.!?;:\"“”‘’「」『』（）()《》〈〉—\-…、]")
 REFUSAL_PATTERNS = ["资料中没有相关信息", "资料中没有找到", "没有相关信息", "没有提到", "未提及",
                     "没有记载", "无法回答", "无法确定", "不知道", "无相关信息", "没有提及"]
-MISSING_PATTERNS = ["资料中没有相关信息", "没有相关信息", "未提及", "没有提到", "没有记载", "无法回答", "无法确定"]
 
 
 def norm(s: str) -> str:
@@ -98,7 +95,7 @@ def main():
     except Exception:
         pass
     ap = argparse.ArgumentParser()
-    ap.add_argument("--llm", choices=["llama", "api", "qwen15"], default="llama")
+    ap.add_argument("--llm", choices=["llama", "api"], default="llama")
     ap.add_argument("--label", default="run")
     ap.add_argument("--top-k", type=int, default=3,
                     help="送入生成模型的基础 chunk 数；默认 3")
@@ -106,7 +103,6 @@ def main():
                     help="问题里出现多个《书名》时自动把 top_k 扩到 top_k+2（跨文档/比较题缺文档时用）")
     ap.add_argument("--max-new-tokens", type=int, default=160)
     ap.add_argument("--limit", type=int, default=0, help="只跑前 N 条（调试）；0=全跑")
-    ap.add_argument("--max-known", type=int, default=0, help="只跑可答题/拒答题中前 N 条（调试）")
     ap.add_argument("--reuse-jsonl", action="store_true", help="复用已存在的 answers_<label>.jsonl 结果继续")
     args = ap.parse_args()
 
@@ -123,8 +119,6 @@ def main():
     engine = RetrievalEngine(threads=8, load_reranker=True)
     if args.llm == "llama":
         gen = LlamaCppGenerator()
-    elif args.llm == "qwen15":
-        gen = LocalQwenGenerator()
     else:
         gen = OpenAICompatibleGenerator()
 

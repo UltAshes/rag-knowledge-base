@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import math
 import re
-import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -130,7 +129,6 @@ class RetrievalEngine:
             self.embeddings = mats
         self._embedder = embedder
         self._reranker = None
-        self._load_reranker = load_reranker
         self._reranker_path = Path(reranker_path) if reranker_path else config.RERANK_MODEL_DIR
         if load_reranker:
             self._ensure_reranker()
@@ -214,12 +212,3 @@ class RetrievalEngine:
             cands = self.hybrid_rank(query, recall_k=recall_k, top_k=candidate_k)
             return self.rerank_rank(query, cands, top_k=top_k)
         raise ValueError(f"unknown retrieval mode: {mode}")
-
-
-def rrf_scores_from_rankings(rankings: list[list[str]], rrf_k: int = 60) -> dict[str, float]:
-    """辅助：输入若干有序 chunk_id 列表，返回 RRF 分数。"""
-    scores: dict[str, float] = defaultdict(float)
-    for ranking in rankings:
-        for i, cid in enumerate(ranking, 1):
-            scores[cid] += 1.0 / (rrf_k + i)
-    return dict(scores)
