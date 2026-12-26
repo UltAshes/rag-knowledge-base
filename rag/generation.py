@@ -164,8 +164,8 @@ def answer_question(question: str, engine, generator: Generator, top_k: int = 5,
                     max_new_tokens: int = 220) -> dict:
     """检索+重排 → 拼编号上下文 → 生成 → 解析/校验引用。"""
     t0 = time.time()
-    # 默认走四种策略中最完整的 hybrid_rerank；top_k 是交给模型的 chunk 数。
-    results = engine.retrieve(question, mode="hybrid_rerank", top_k=top_k)
+    # 主流程固定走混合召回 + 重排；top_k 是交给模型的 chunk 数。
+    results = engine.retrieve(question, top_k=top_k)
     messages = build_messages(question, results)
     answer = generator.generate(messages, max_new_tokens=max_new_tokens)
     # 生成后才做引用校验，不通过（例如编号越界）会记录在 invalid_citations。

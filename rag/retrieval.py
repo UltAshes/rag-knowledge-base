@@ -122,7 +122,7 @@ class RetrievalEngine:
 
     典型用法：
         eng = RetrievalEngine(load_reranker=True)
-        results = eng.retrieve("天工开物是谁写的", mode="hybrid_rerank", top_k=5)
+        results = eng.retrieve("天工开物是谁写的", top_k=5)
     """
 
     def __init__(self, chunks: list[dict] | None = None, embeddings_path: str | Path | None = None,
@@ -220,16 +220,8 @@ class RetrievalEngine:
             out.append(r)
         return out
 
-    def retrieve(self, query: str, mode: str = "hybrid_rerank", top_k: int = 5,
+    def retrieve(self, query: str, top_k: int = 5,
                  candidate_k: int = 30, recall_k: int = 40) -> list[dict]:
-        """统一入口；hybrid_rerank 先取 candidate_k 候选，再重排成 top_k。"""
-        if mode == "bm25":
-            return self.bm25.search(query, top_k=top_k)
-        if mode == "dense":
-            return self.dense_rank(query, top_k=top_k)
-        if mode == "hybrid":
-            return self.hybrid_rank(query, recall_k=recall_k, top_k=top_k)
-        if mode == "hybrid_rerank":
-            cands = self.hybrid_rank(query, recall_k=recall_k, top_k=candidate_k)
-            return self.rerank_rank(query, cands, top_k=top_k)
-        raise ValueError(f"unknown retrieval mode: {mode}")
+        """主流程检索：BM25 + Dense 混合召回，再用 reranker 重排取 top_k。"""
+        cands = self.hybrid_rank(query, recall_k=recall_k, top_k=candidate_k)
+        return self.rerank_rank(query, cands, top_k=top_k)

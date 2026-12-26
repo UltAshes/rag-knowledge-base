@@ -2,10 +2,9 @@
 
 一个可本地运行的 RAG 问答项目：以 46 篇维基百科条目和维基文库原文为资料，先用 **BM25 + BGE 向量检索 + RRF + Reranker** 找证据，再用 **Qwen2.5-7B-Instruct Q4_K_M** 生成带引用编号的答案；资料不足时明确拒答。
 
-项目不自动判断答案或检索结果对错，所有“正确/错误、是否命中”的判断都来自人工阅读 Top5 原文。
+项目不自动判断答案对错；50 条答案由人工阅读参考答案、模型回答、引用来源和原文后逐题判断。
 
 - 答案评审表：`eval/results/manual_review_50.xlsx`
-- 检索评审表：`eval/results/retrieval_manual_review_42.xlsx`
 - [评审方法与当前结果](reports/EVALUATION.md)
 - [GPU 启用说明（Windows）](docs/GPU_SETUP.md)
 
@@ -31,25 +30,6 @@
 
 这是助手阅读原文后的初审，不是独立人工标注；请以表中的备注和来源再做复核。
 
-## 检索人工评审（4 策略 × 42 可答题）
-
-`retrieval_manual_review_42.xlsx` 保存了四策略 Top5 与人工初审结论。判定口径：
-
-- **完整**：Top5 里已有足够原文证据，能回答整道题；
-- **部分**：只覆盖一部分子问题，或只有间接线索；
-- **未命中**：Top5 没有可用于回答该题的证据。
-
-| 方法 | 完整命中 | 部分命中 | 未命中 | 完整命中率 |
-|---|---:|---:|---:|---:|
-| BM25 | 38 | 3 | 1 | 90.5% |
-| Dense（BGE-small-zh-v1.5） | 38 | 3 | 1 | 90.5% |
-| Hybrid（BM25 + Dense → RRF） | 38 | 3 | 1 | 90.5% |
-| **Hybrid + bge-reranker-base** | **42** | **0** | **0** | **100.0%** |
-
-- 评审表含“检索评审”“方法汇总”“判定口径”“Top5明细”四张表；
-- 每个不完整案例都在“依据/备注”写了原因，例如“只找到了三本书中的两本”“顶部段落只有间接线索”；
-- 这仍是助手初审，允许同义改写和一步推断；它不等同于独立人工标注。
-
 ## 系统架构
 
 ```
@@ -60,12 +40,12 @@
         BGE-small-zh-v1.5 embedding ─────┤
   → RRF 融合 Top30 → bge-reranker-base → Top5
   → Qwen2.5-7B-Instruct Q4_K_M → 带 [n] 引用的答案 / 资料不足拒答
-  → 答案评审表、检索评审表
+  → 答案人工评审表
 ```
 
 - **BM25**：中文字符 bigram，k1=1.5，b=0.75，标题重复 4 次加权。
 - **Dense**：BGE-small-zh-v1.5，512 维、L2 归一化、cosine；用 numpy 直接做内积。
-- **Hybrid**：两路各取 Top40 → RRF（k=60）→ Top30 候选。
+- **Hybrid**：两路各取 Top40 → RRF（k=60）→ Top30 候选（主流程只保留这一条检索链，不再做多方法对比）。
 - **Rerank**：bge-reranker-base（ONNX 量化）对 30 个候选打分 → 取 Top5；生成时用 Top3（问题里出现 ≥2 个《书名》时自动扩到 Top5）。
 - **生成**：本地 llama.cpp 推理，Qwen2.5-7B-Instruct Q4_K_M GGUF，贪心解码（`temperature=0`），`max_new_tokens=160`。
 
