@@ -15,17 +15,6 @@ UA = {"User-Agent": "Mozilla/5.0 RAGCorpusPrep/1.0"}
 
 
 def main():
-    """
-    下载 Qwen2.5-7B-Instruct Q4_K_M 的两个 GGUF 分片。
-
-    参数:
-        无。下载仓库与文件大小来自模块级 REPO、FILES，目标为 models/ 下
-        的 Qwen2.5-7B-Instruct-GGUF 目录。
-
-    返回:
-        None。已存在且大小正确的分片会跳过；新分片先写 .part，
-        校验字节数后才改名，方便中断后重试。
-    """
     DEST.mkdir(parents=True, exist_ok=True)
     for name, expected in FILES:
         dest = DEST / name

@@ -15,19 +15,6 @@ import sys
 
 
 def make_generator(kind: str):
-    """
-    根据名称创建生成后端。
-
-    参数:
-        kind: "llama" 返回本地 Qwen 的 LlamaCppGenerator；
-              "api" 返回 OpenAI 兼容 API 客户端。
-
-    返回:
-        可调用 generate(messages, max_new_tokens) 的生成器实例。
-
-    异常:
-        ValueError: kind 不是 "llama" 或 "api" 时抛出。
-    """
     # 延迟导入生成后端：默认本地模型和可选的 API 后端互不依赖。
     from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator
     if kind == "llama":
@@ -38,15 +25,6 @@ def make_generator(kind: str):
 
 
 def main():
-    """
-    命令行入口：解析参数、检索、生成回答并打印答案与来源。
-
-    参数:
-        无（从 sys.argv 解析问题、--top-k、--llm、--show-context、--json 等）。
-
-    返回:
-        None。普通模式打印问题、回答、警告与来源；--json 只打印一个 JSON。
-    """
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:

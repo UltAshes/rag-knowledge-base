@@ -45,15 +45,7 @@ TASKS = [
 
 
 def repo_sizes(repo):
-    """
-    向 ModelScope 查询一个仓库的文件清单。
-
-    参数:
-        repo: 形如 "Xenova/bge-small-zh-v1.5" 的仓库名。
-
-    返回:
-        dict: 仓库内文件路径 -> 字节数，用于判断本地文件是否完整。
-    """
+    """向 ModelScope 查询仓库文件清单，返回“路径 -> 字节数”，用于校验下载是否完整。"""
     u = f"https://modelscope.cn/api/v1/models/{repo}/repo/files?Revision=master&Recursive=True"
     req = urllib.request.Request(u, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -62,19 +54,7 @@ def repo_sizes(repo):
 
 
 def download(repo, path, dest, expected):
-    """
-    流式下载单个模型文件，校验大小后再改名到正式路径。
-
-    参数:
-        repo: ModelScope 仓库名。
-        path: 仓库中的远程文件路径。
-        dest: 本地目标路径。
-        expected: 期望的文件字节数；为 0 表示远程没有提供大小，跳过大小判断。
-
-    返回:
-        None。本地文件已存在且大小正确时直接跳过；否则先写 .part，
-        只有大小校验通过才替换成正式文件，异常时清理 .part 并重新抛出。
-    """
+    """流式下载单个文件到 .part，校验大小后再原子替换为正式文件。"""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() and dest.stat().st_size == expected and expected > 0:
         print(f"  exists {path} ({expected/1e6:.1f} MB)")
@@ -108,15 +88,6 @@ def download(repo, path, dest, expected):
 
 
 def main():
-    """
-    下载 embedding 和 reranker 所需的 ONNX 与 tokenizer 文件。
-
-    参数:
-        无。目标仓库、本地目录与文件重命名规则来自模块级 TASKS。
-
-    返回:
-        None。所有文件都放到 models/ 下对应目录；已完整的文件自动跳过。
-    """
     MODELS.mkdir(exist_ok=True)
     for task in TASKS:
         sizes = repo_sizes(task["repo"])

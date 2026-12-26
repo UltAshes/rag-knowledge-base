@@ -1,4 +1,6 @@
-# 古籍与传统文化 RAG 知识库问答
+# 古籍与传统文化 RAG 知识库问答 v0.1
+
+> 版本：v0.1
 
 一个可本地运行的 RAG 问答项目：以 46 篇维基百科条目和维基文库原文为资料，先用 **BM25 + BGE 向量检索 + RRF + Reranker** 找证据，再用 **Qwen2.5-7B-Instruct Q4_K_M** 生成带引用编号的答案；资料不足时明确拒答。
 
@@ -60,6 +62,7 @@ models/                模型下载目录（模型权重不进 Git，见 models/
 scripts/               下载模型、安装 CUDA Runtime 的脚本
 reports/EVALUATION.md  评审方法、当前结果与局限
 docs/                  GPU 启用说明
+VERSION                版本号：v0.1
 ask.py                 命令行问答 demo
 build_index.py         重建 embedding 索引
 generate_manual_review.py  批量生成答案并导出人工评审 Excel

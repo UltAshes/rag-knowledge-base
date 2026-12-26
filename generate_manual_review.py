@@ -38,16 +38,7 @@ WRAP = Alignment(wrap_text=True, vertical="top")
 
 
 def read_existing(path: Path) -> dict:
-    """
-    读取已有答案 JSONL，并按题号建索引。
-
-    参数:
-        path: 逐行 JSON 文件（每行是一条带 id 和 run 的答案记录）。
-
-    返回:
-        dict: id -> 完整记录。同一题号如果出现多次，以文件中靠后的记录为准；
-        文件不存在时返回空字典。
-    """
+    """读取上次生成的结果；同一题号只保留最后一条记录。"""
     records = {}
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -58,23 +49,7 @@ def read_existing(path: Path) -> dict:
 
 
 def ensure_answers(args, qa: list[dict], answers_path: Path) -> dict:
-    """
-    确保每道题都有答案：缺的才调用当前问答链路，已有的直接复用。
-
-    参数:
-        args: argparse 解析结果；会读取 refresh、llm、top_k、adaptive_topk、
-              max_new_tokens。
-        qa: 本次要处理的评测题列表（已按 --limit 截断）。
-        answers_path: 答案 JSONL 的路径。
-
-    返回:
-        dict: id -> 评测题记录（题面字段 + run 运行结果）。新生成的记录
-        会立刻写入 answers_path，重复运行可接着上次进度继续。
-
-    说明:
-        --refresh 会忽略已有记录；若存在答案文件，会在开始补齐前先删除。
-        对问题中出现至少两个不同《书名》的题，top_k 会自动增加 2 并封顶为 5。
-    """
+    """如果答案文件里缺少某些题，就调用当前问答链路补齐；已有结果直接复用。"""
     records = {} if args.refresh else read_existing(answers_path)
     missing = [q for q in qa if q["id"] not in records]
 
@@ -113,16 +88,7 @@ def ensure_answers(args, qa: list[dict], answers_path: Path) -> dict:
 
 
 def cited_source_text(rec: dict) -> str:
-    """
-    把答案引用的编号展开为方便人工核对的文本。
-
-    参数:
-        rec: 带 run 的答案记录；run 里需要 citations 与 sources。
-
-    返回:
-        str: 每个引用编号一行的“标题 | chunk_id + URL”；
-        没有引用时返回“（无引用）”，引用了不存在的编号则显示“无效编号”。
-    """
+    """把答案中的 [n] 展开成“标题 + chunk_id + URL”，方便人工核对引用。"""
     run = rec["run"]
     numbers = run.get("citations", [])
     if not numbers:
@@ -139,17 +105,7 @@ def cited_source_text(rec: dict) -> str:
 
 
 def read_existing_reviews(path: Path) -> dict:
-    """
-    读取已有评审表中的手工填写列。
-
-    参数:
-        path: 已有的人工评审 xlsx。
-
-    返回:
-        dict: 题号 -> (人工判断, 引用是否支持, 备注)。只能在读取成功且
-        存在“评审表”工作表时返回内容；文件不存在或结构不完整时返回空字典，
-        让调用方继续生成新表。重新生成后仍会保留已填的值。
-    """
+    """重新生成评审表时保留已填的人工判断/引用是否支持/备注。"""
     if not path.exists():
         return {}
     try:
@@ -173,25 +129,7 @@ def read_existing_reviews(path: Path) -> dict:
 
 def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path,
                    preserve_reviews: bool = True):
-    """
-    生成人工评审 Excel。
-
-    参数:
-        records: 按评测题顺序排列的记录列表，每条包含题目字段与 run 结果。
-        chunk_by_id: chunk_id -> 完整 chunk，用于在上下文表里补全文和 URL。
-        out_path: 输出 xlsx 路径；父目录不存在时会创建。
-        preserve_reviews: 为 True 时按题号保留旧表中的三个手工填写列；
-                          --refresh 重新生成答案时应传 False，避免沿用旧判定。
-
-    返回:
-        None。写出三张工作表：
-        - “评审表”：题目、模型回答、引用和三个手工判定列；
-        - “检索上下文”：模型实际看到的每个 chunk 的全文与重排分数；
-        - “填写说明”：可选值、填写口径及注意事项。
-
-        同时给人工判断/引用是否支持两列加下拉数据验证，并冻结表头、
-        设置自动筛选和自动换行。
-    """
+    """生成人工评审 Excel：主表用于判定，第二张表保留模型实际看到的上下文。"""
     # 正常刷新表时保留已填的人工栏；--refresh 表示答案已重新生成，不再沿用旧判定。
     preserved = read_existing_reviews(out_path) if preserve_reviews else {}
     wb = Workbook()
@@ -294,19 +232,6 @@ def build_workbook(records: list[dict], chunk_by_id: dict, out_path: Path,
 
 
 def main():
-    """
-    命令行入口：加载题目、复用/补齐答案，再导出人工评审 Excel。
-
-    参数:
-        无（从 sys.argv 解析 --llm、--top-k、--refresh、--limit 等）。
-
-    返回:
-        None。写出答案 JSONL（如有新生成）与评审 xlsx，并在终端打印进度。
-
-    说明:
-        --limit 调试时默认写入 manual_review_<N>.xlsx，不会覆盖正式的
-        manual_review_50.xlsx；与 --refresh 同用时要求 --answers 指向调试文件。
-    """
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
