@@ -45,7 +45,7 @@
 
 - **BM25**：中文字符 bigram，k1=1.5，b=0.75，标题重复 4 次加权。
 - **Dense**：BGE-small-zh-v1.5，512 维、L2 归一化、cosine；用 numpy 直接做内积。
-- **Hybrid**：两路各取 Top40 → RRF（k=60）→ Top30 候选（主流程只保留这一条检索链，不再做多方法对比）。
+- **Hybrid**：两路各取 Top40 → RRF（k=60）→ Top30 候选。
 - **Rerank**：bge-reranker-base（ONNX 量化）对 30 个候选打分 → 取 Top5；生成时用 Top3（问题里出现 ≥2 个《书名》时自动扩到 Top5）。
 - **生成**：本地 llama.cpp 推理，Qwen2.5-7B-Instruct Q4_K_M GGUF，贪心解码（`temperature=0`），`max_new_tokens=160`。
 

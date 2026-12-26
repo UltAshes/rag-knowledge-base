@@ -29,7 +29,7 @@
 | `question` | 评测问题；不做检索改写，原样送给系统 |
 | `answerable` | 是否可从这 46 篇资料回答 |
 | `reference_answer` | 简明参考答案 |
-| `grading_groups` | 参考要点（同义表达），仅供参考，不参与自动评分 |
+| `grading_groups` | 参考要点（同义表达），仅作为阅读提示，不作为判定依据 |
 | `evidence_doc_ids` | 期望命中的文档编号（W=百科条目，G=古籍原文） |
 | `evidence_quotes` | 支撑答案的原句（已做繁→简），用于确认题目有据 |
 | `notes` | 补充说明，例如无答案题为什么无答案 |
