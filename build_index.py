@@ -14,6 +14,20 @@ from rag.retrieval import ChineseEmbedder, load_chunks, l2_normalize
 
 
 def main():
+    """
+    构建并保存全部 chunk 的 embedding 索引。
+
+    参数:
+        无。从 config.CHUNKS_PATH 读取 chunk，将标题与正文一起编码。
+
+    返回:
+        None。写出 artifacts/chunk_embeddings.npy（float32、L2 归一化）、
+        chunk_ids.json（行号到 chunk_id 的对齐）和 index_meta.json（元信息）。
+
+    异常:
+        AssertionError: 向量形状不是 (n_chunks, 512) 或未归一化时抛出，
+                         避免写出错位/不可用的索引。
+    """
     config.ARTIFACTS.mkdir(exist_ok=True)
     chunks = load_chunks()
     print(f"chunks: {len(chunks)}")

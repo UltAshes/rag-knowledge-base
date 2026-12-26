@@ -15,6 +15,19 @@ import sys
 
 
 def make_generator(kind: str):
+    """
+    根据名称创建生成后端。
+
+    参数:
+        kind: "llama" 返回本地 Qwen 的 LlamaCppGenerator；
+              "api" 返回 OpenAI 兼容 API 客户端。
+
+    返回:
+        可调用 generate(messages, max_new_tokens) 的生成器实例。
+
+    异常:
+        ValueError: kind 不是 "llama" 或 "api" 时抛出。
+    """
     # 延迟导入生成后端：默认本地模型和可选的 API 后端互不依赖。
     from rag.generation import LlamaCppGenerator, OpenAICompatibleGenerator
     if kind == "llama":
@@ -25,6 +38,15 @@ def make_generator(kind: str):
 
 
 def main():
+    """
+    命令行入口：解析参数、检索、生成回答并打印答案与来源。
+
+    参数:
+        无（从 sys.argv 解析问题、--top-k、--llm、--show-context、--json 等）。
+
+    返回:
+        None。普通模式打印问题、回答、警告与来源；--json 只打印一个 JSON。
+    """
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
@@ -33,7 +55,7 @@ def main():
     ap.add_argument("question", nargs="+", help="问题")
     ap.add_argument("--llm", choices=["llama", "api"], default="llama",
                     help="生成模型：llama=本地 Qwen2.5-7B Q4（默认）；api=OpenAI 兼容 API")
-    ap.add_argument("--top-k", type=int, default=3, help="送入生成模型的 chunk 数（默认3；Top5 用于检索指标）")
+    ap.add_argument("--top-k", type=int, default=3, help="送入生成模型的 chunk 数（默认 3）")
     ap.add_argument("--max-new-tokens", type=int, default=220)
     ap.add_argument("--show-context", action="store_true", help="打印完整检索上下文")
     ap.add_argument("--json", action="store_true", help="输出 JSON")
